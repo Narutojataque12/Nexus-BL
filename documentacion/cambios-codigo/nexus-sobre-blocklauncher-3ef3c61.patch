@@ -1,0 +1,692 @@
+diff --git a/jni/fakeassets.cpp b/jni/fakeassets.cpp
+index 47acb51..ce21255 100644
+--- a/jni/fakeassets.cpp
++++ b/jni/fakeassets.cpp
+@@ -21,7 +21,7 @@ AAsset* bl_AAssetManager_open_hook(AAssetManager *mgr, const char *filename, int
+ 	std::string newFilename = version103? std::string("1007/") + filename : filename;
+ 	AAsset *in = AAssetManager_open(mgr, newFilename.c_str(), mode);
+ 	if (in) return in;
+-	if (prefix("resource_packs/skins", filename)) return in;
++	// Nexus: the skins pack must be looked up in the game APK too (1.0.9 needs its manifest)
+ 	if (true||prefix(kResourcePackPrefix, filename)) {
+ 		JNIEnv *env;
+ 		int attachStatus = bl_JavaVM->GetEnv((void**) &env, JNI_VERSION_1_2);
+diff --git a/jni/prepatch.cpp b/jni/prepatch.cpp
+index 1a8c8f5..9d02753 100644
+--- a/jni/prepatch.cpp
++++ b/jni/prepatch.cpp
+@@ -2,6 +2,7 @@
+ #include <dlfcn.h>
+ #include <android/log.h>
+ #include <elf.h>
++#include <string>
+ 
+ #include "dobby_public.h"
+ #include "dl_internal.h"
+@@ -112,6 +113,31 @@ extern void bl_prepatch_fakeassets(soinfo2* mcpelibhandle);
+ 
+ void bl_setmcpelibhandle(void* _mcpelibhandle);
+ 
++/* Nexus: the game builds its private folder as the official package's, which Android
++ * does not let us write, so settings were lost. Point it at our own data folder. */
++
++static void nexus_redirect_storage(void* mcpelibhandle, JNIEnv* env, jobject activity) {
++	jclass contextClass = env->FindClass("android/content/Context");
++	jmethodID getInfo = env->GetMethodID(contextClass, "getApplicationInfo",
++		"()Landroid/content/pm/ApplicationInfo;");
++	jobject info = env->CallObjectMethod(activity, getInfo);
++	jfieldID dataDirField = env->GetFieldID(env->GetObjectClass(info), "dataDir", "Ljava/lang/String;");
++	jstring dataDir = (jstring) env->GetObjectField(info, dataDirField);
++	std::string* appDataPath = (std::string*) dlsym(mcpelibhandle,
++		"_ZN19AppPlatform_android20ANDROID_APPDATA_PATHE");
++	if (appDataPath == nullptr) {
++		__android_log_print(ANDROID_LOG_ERROR, "Nexus", "storage path variable not found");
++		return;
++	}
++	const char* chars = env->GetStringUTFChars(dataDir, nullptr);
++	std::string previous = *appDataPath;
++	// keep the original's trailing slash, if it has one
++	*appDataPath = std::string(chars) + (!previous.empty() && previous.back() == '/' ? "/" : "");
++	env->ReleaseStringUTFChars(dataDir, chars);
++	__android_log_print(ANDROID_LOG_ERROR, "Nexus", "storage path: '%s' -> '%s'",
++		previous.c_str(), appDataPath->c_str());
++}
++
+ JNIEXPORT void JNICALL Java_net_zhuoweizhang_mcpelauncher_ScriptManager_nativePrePatch
+   (JNIEnv *env, jclass clazz, jboolean signalhandler, jobject activity, jboolean limitedPrepatch) {
+ 	if (bl_hasinit_prepatch) return;
+@@ -125,6 +151,7 @@ JNIEXPORT void JNICALL Java_net_zhuoweizhang_mcpelauncher_ScriptManager_nativePr
+ 	mcpelauncher_hook(readAssetFileToHook, readAssetFile, &tempPtr);
+ 
+ 	setupIsModded(mcpelibhandle);
++	nexus_redirect_storage(mcpelibhandle, env, activity);
+ 
+ 	jclass clz = env->FindClass("net/zhuoweizhang/mcpelauncher/ScriptManager");
+ 
+diff --git a/nexus-build/AndroidManifest.xml b/nexus-build/AndroidManifest.xml
+new file mode 100644
+index 0000000..328f3f1
+--- /dev/null
++++ b/nexus-build/AndroidManifest.xml
+@@ -0,0 +1,42 @@
++<?xml version="1.0" encoding="utf-8"?>
++<manifest xmlns:android="http://schemas.android.com/apk/res/android"
++    package="net.zhuoweizhang.mcpelauncher" android:versionCode="1" android:versionName="0.1-nexus">
++    <uses-sdk android:minSdkVersion="16" android:targetSdkVersion="22" />
++    <uses-permission android:name="android.permission.INTERNET" />
++    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
++    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
++    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
++    <uses-permission android:name="android.permission.VIBRATE" />
++    <application android:name="net.zhuoweizhang.mcpelauncher.BlockLauncher"
++        android:icon="@drawable/ic_launcher" android:label="Nexus BL" android:extractNativeLibs="true">
++        <meta-data android:name="android.max_aspect" android:value="2.4" />
++        <activity android:name="com.mojang.minecraftpe.MainActivity"
++            android:configChanges="orientation|keyboardHidden|screenSize|keyboard|navigation"
++            android:screenOrientation="sensorLandscape"
++            android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
++            <meta-data android:name="android.app.lib_name" android:value="minecraftpe" />
++            <intent-filter>
++                <action android:name="android.intent.action.MAIN" />
++                <category android:name="android.intent.category.LAUNCHER" />
++            </intent-filter>
++        </activity>
++        <activity android:name="net.zhuoweizhang.mcpelauncher.api.ImportPatchActivity" android:theme="@style/BlockLauncherDarkTheme" />
++        <activity android:name="net.zhuoweizhang.mcpelauncher.api.ImportScriptActivity" android:theme="@style/BlockLauncherDarkTheme" />
++        <activity android:name="net.zhuoweizhang.mcpelauncher.api.ImportSkinActivity" android:theme="@style/BlockLauncherDarkTheme" />
++        <activity android:name="net.zhuoweizhang.mcpelauncher.api.ImportTexturepackActivity" android:theme="@style/BlockLauncherDarkTheme" />
++        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.AboutAppActivity" android:theme="@style/BlockLauncherDarkTheme" />
++        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.GetSubstrateActivity" android:theme="@style/BlockLauncherDarkTheme" />
++        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.MainMenuOptionsActivity" android:theme="@style/BlockLauncherDarkTheme" />
++        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.ManageAddonsActivity" android:theme="@style/BlockLauncherDarkTheme" />
++        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.ManagePatchesActivity" android:theme="@style/BlockLauncherDarkTheme" />
++        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.ManageScriptsActivity" android:theme="@style/BlockLauncherDarkTheme" />
++        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.ManageSkinsActivity" android:theme="@style/BlockLauncherDarkTheme" />
++        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.ManageTexturepacksActivity" android:theme="@style/BlockLauncherDarkTheme" />
++        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.MinecraftNotSupportedActivity" android:theme="@style/BlockLauncherDarkTheme" />
++        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.NerdyStuffActivity" android:theme="@style/BlockLauncherDarkTheme" />
++        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.NoMinecraftActivity" android:theme="@style/BlockLauncherDarkTheme" />
++        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.TexturePacksActivity" android:theme="@style/BlockLauncherDarkTheme" />
++        <activity android:name="com.ipaulpro.afilechooser.FileChooserActivity" />
++        <activity android:name="com.nexus.report.ErrorActivity" android:process=":report" android:taskAffinity="" android:excludeFromRecents="true" android:theme="@android:style/Theme.DeviceDefault.Dialog" />
++    </application>
++</manifest>
+diff --git a/nexus-build/assets/startup.images b/nexus-build/assets/startup.images
+new file mode 100644
+index 0000000..b3a4252
+--- /dev/null
++++ b/nexus-build/assets/startup.images
+@@ -0,0 +1 @@
++placeholder
+\ No newline at end of file
+diff --git a/nexus-build/compile-java.sh b/nexus-build/compile-java.sh
+new file mode 100644
+index 0000000..dddbb37
+--- /dev/null
++++ b/nexus-build/compile-java.sh
+@@ -0,0 +1,25 @@
++#!/bin/sh
++# Compiles resources and Java sources into obj/java. Run from anywhere.
++set -e
++cd "$(dirname "$0")/.."
++H=../herramientas
++J="$H/jdk8/jdk8u514-b01/bin"
++BT="$H/sdk/build-tools/28.0.3"
++AJ="$H/sdk/platforms/android-21/android.jar"
++AJRES="$H/sdk/platforms/android-23/android.jar"
++O=obj/java
++rm -rf "$O"; mkdir -p "$O/gen" "$O/classes"
++
++"$BT/aapt.exe" package -f -m -J "$O/gen" -M AndroidManifest.xml \
++  -S res -S ../aFileChooser/aFileChooser/res -S "$H/cardview/res" --auto-add-overlay \
++  --extra-packages com.ipaulpro.afilechooser:android.support.v7.cardview -I "$AJRES"
++
++for pkg in net.zhuoweizhang.mcpelauncher eu.chainfire.libsuperuser; do
++  dir="$O/gen/$(echo $pkg | tr . /)"; mkdir -p "$dir"
++  printf 'package %s;\npublic final class BuildConfig {\n  public static final boolean DEBUG = true;\n}\n' "$pkg" > "$dir/BuildConfig.java"
++done
++
++find src "$O/gen" ../aFileChooser/aFileChooser/src ../libsuperuser/libsuperuser/src -name '*.java' > "$O/sources.txt"
++CP="$AJ;$(ls libs/*.jar | tr '\n' ';')"
++"$J/javac.exe" -source 1.7 -target 1.7 -encoding utf-8 -nowarn -Xmaxerrs 500 \
++  -cp "$CP" -d "$O/classes" "@$O/sources.txt"
+diff --git a/nexus-build/package-apk.sh b/nexus-build/package-apk.sh
+new file mode 100644
+index 0000000..f365269
+--- /dev/null
++++ b/nexus-build/package-apk.sh
+@@ -0,0 +1,29 @@
++#!/bin/sh
++# Builds obj/nexus-bl.apk. Needs the native build (ndk-build) done first.
++set -e
++cd "$(dirname "$0")/.."
++sh nexus-build/compile-java.sh
++H=../herramientas
++J="$H/jdk8/jdk8u514-b01/bin"
++BT="$H/sdk/build-tools/28.0.3"
++AJRES="$H/sdk/platforms/android-23/android.jar"
++O=obj/java; P=obj/apk
++rm -rf "$P"; mkdir -p "$P/lib/armeabi-v7a"
++
++"$J/java.exe" -jar "$BT/lib/dx.jar" --dex --multi-dex --output="$P" "$O/classes" libs/*.jar
++
++"$BT/aapt.exe" package -f -M nexus-build/AndroidManifest.xml -A nexus-build/assets \
++  -S res -S ../aFileChooser/aFileChooser/res -S "$H/cardview/res" --auto-add-overlay \
++  --extra-packages com.ipaulpro.afilechooser:android.support.v7.cardview -I "$AJRES" -F "$P/unaligned.apk"
++
++# Game libraries are NOT packaged: they are loaded from the installed Minecraft.
++cp libs/armeabi-v7a/*.so "$P/lib/armeabi-v7a/"
++( cd "$P" && "../../$BT/aapt.exe" add unaligned.apk classes*.dex lib/armeabi-v7a/*.so >/dev/null )
++"$BT/zipalign.exe" -f 4 "$P/unaligned.apk" "$P/aligned.apk"
++
++KS=nexus-build/debug.keystore
++[ -f "$KS" ] || "$J/keytool.exe" -genkeypair -keystore "$KS" -storepass android -keypass android \
++  -alias debug -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Nexus Debug"
++"$J/java.exe" -jar "$BT/lib/apksigner.jar" sign --ks "$KS" --ks-pass pass:android --out obj/nexus-bl.apk "$P/aligned.apk"
++"$J/java.exe" -jar "$BT/lib/apksigner.jar" verify obj/nexus-bl.apk
++echo "APK: $(pwd)/obj/nexus-bl.apk"
+diff --git a/src/com/mojang/minecraftpe/MainActivity.java b/src/com/mojang/minecraftpe/MainActivity.java
+index fbaad9c..da2e0c5 100644
+--- a/src/com/mojang/minecraftpe/MainActivity.java
++++ b/src/com/mojang/minecraftpe/MainActivity.java
+@@ -186,7 +186,7 @@ public class MainActivity extends NativeActivity {
+ 
+ 	private boolean hasResetSafeModeCounter = false;
+ 
+-	private final static int MAX_FAILS = 2;
++	private final static int MAX_FAILS = 1000; // Nexus: keep patches on while debugging
+ 
+ 	private static final int REQUEST_PICK_IMAGE = 415;
+ 	private static final int REQUEST_MANAGE_TEXTURES = 416;
+@@ -212,6 +212,7 @@ public class MainActivity extends NativeActivity {
+ 	@Override
+ 	public void onCreate(Bundle savedInstanceState) {
+ 		currentMainActivity = new WeakReference<MainActivity>(this);
++		com.nexus.report.ErrorReporter.showPreviousCrash(this);
+ 
+ 		int safeModeCounter = Utils.getPrefs(2).getInt("safe_mode_counter", 0);
+ 		System.out.println("Current fails: " + safeModeCounter);
+@@ -232,6 +233,7 @@ public class MainActivity extends NativeActivity {
+ 			MC_NATIVE_LIBRARY_DIR = mcAppInfo.nativeLibraryDir;
+ 			MC_NATIVE_LIBRARY_LOCATION = MC_NATIVE_LIBRARY_DIR + "/libminecraftpe.so";
+ 			System.out.println("libminecraftpe.so is at " + MC_NATIVE_LIBRARY_LOCATION);
++			addGameClassesToPath(mcAppInfo.sourceDir);
+ 			checkArch();
+ 			minecraftApkForwardLocked = !mcAppInfo.sourceDir.equals(mcAppInfo.publicSourceDir);
+ 			int minecraftVersionCode = mcPkgInfo.versionCode;
+@@ -414,6 +416,10 @@ public class MainActivity extends NativeActivity {
+ 
+ 		getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
+ 
++		// Nexus: the game keeps its settings here (see jni/prepatch.cpp)
++		File gameDir = new File(getApplicationInfo().dataDir, "com.mojang.minecraftpe/games/com.mojang/minecraftpe");
++		gameDir.mkdirs();
++
+ 		addLibraryDirToPath(MC_NATIVE_LIBRARY_DIR);
+ 
+ 		setFakePackage(true);
+@@ -428,6 +434,7 @@ public class MainActivity extends NativeActivity {
+ 
+ 		//enableSoftMenuKey();
+ 		disableTransparentSystemBar();
++		useWholeScreen();
+ 
+ 		java.net.CookieManager cookieManager = new java.net.CookieManager();
+ 		java.net.CookieHandler.setDefault(cookieManager);
+@@ -503,6 +510,18 @@ public class MainActivity extends NativeActivity {
+ 		System.gc();
+ 	}
+ 
++	// Nexus: draw under the camera cutout too (LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES, API 28)
++	private void useWholeScreen() {
++		if (android.os.Build.VERSION.SDK_INT < 28) return;
++		try {
++			android.view.WindowManager.LayoutParams params = getWindow().getAttributes();
++			params.getClass().getField("layoutInDisplayCutoutMode").setInt(params, 1);
++			getWindow().setAttributes(params);
++		} catch (Exception e) {
++			e.printStackTrace();
++		}
++	}
++
+ 	private void setFakePackage(boolean enable) {
+ 		fakePackage = enable;
+ 	}
+@@ -1960,6 +1979,11 @@ public class MainActivity extends NativeActivity {
+ 		startActivityForResult(picker, REQUEST_PICK_IMAGE);
+ 	}
+ 
++	// Nexus: Minecraft PE 1.0.9 looks this method up when the game library loads
++	public String createDeviceID() {
++		return getDeviceId();
++	}
++
+ 	// for the snooper or something
+ 	public String getDeviceId() {
+ 		String deviceId = Utils.getPrefs(0).getString("snooperId", null);
+@@ -2326,9 +2350,30 @@ public class MainActivity extends NativeActivity {
+ 		return true; // Let's do this! Leeroy Jenkins!
+ 	}
+ 
++	// Nexus: the engine needs Java classes that only the installed game has (Xbox Live etc).
++	// Appended after our own dex, so our classes still take precedence.
++	private void addGameClassesToPath(String apkPath) {
++		try {
++			java.lang.reflect.Method addDex = BaseDexClassLoader.class.getDeclaredMethod(
++					"addDexPath", String.class);
++			addDex.setAccessible(true);
++			addDex.invoke(getClassLoader(), apkPath);
++		} catch (Exception e) {
++			e.printStackTrace();
++		}
++	}
++
+ 	private void addLibraryDirToPath(String path) {
+ 		try {
+ 			ClassLoader classLoader = getClassLoader();
++			// Nexus: newer Android rebuilds its search list only through this method
++			if (android.os.Build.VERSION.SDK_INT >= 26) {
++				java.lang.reflect.Method addPath = BaseDexClassLoader.class.getDeclaredMethod(
++						"addNativePath", java.util.Collection.class);
++				addPath.setAccessible(true);
++				addPath.invoke(classLoader, java.util.Collections.singletonList(path));
++				return;
++			}
+ 			Class<? extends ClassLoader> clazz = classLoader.getClass();
+ 			Field field = Utils.getDeclaredFieldRecursive(clazz, "pathList");
+ 			field.setAccessible(true);
+diff --git a/src/com/nexus/report/ErrorActivity.java b/src/com/nexus/report/ErrorActivity.java
+new file mode 100644
+index 0000000..dbf28df
+--- /dev/null
++++ b/src/com/nexus/report/ErrorActivity.java
+@@ -0,0 +1,69 @@
++package com.nexus.report;
++
++import android.app.Activity;
++import android.content.ClipData;
++import android.content.ClipboardManager;
++import android.content.Context;
++import android.graphics.Typeface;
++import android.os.Bundle;
++import android.view.View;
++import android.widget.Button;
++import android.widget.LinearLayout;
++import android.widget.ScrollView;
++import android.widget.TextView;
++import android.widget.Toast;
++
++/** Dialog-style screen with a crash report. Runs in its own process. */
++public final class ErrorActivity extends Activity {
++	static final String EXTRA_REPORT = "nexus.report";
++
++	@Override
++	protected void onCreate(Bundle state) {
++		super.onCreate(state);
++		setTitle("Nexus: ocurrio un error");
++		setFinishOnTouchOutside(false);
++		final String report = getIntent().getStringExtra(EXTRA_REPORT);
++
++		LinearLayout root = new LinearLayout(this);
++		root.setOrientation(LinearLayout.VERTICAL);
++		int pad = (int) (12 * getResources().getDisplayMetrics().density);
++		root.setPadding(pad, pad, pad, pad);
++
++		TextView text = new TextView(this);
++		text.setText(report);
++		text.setTextSize(11);
++		text.setTypeface(Typeface.MONOSPACE);
++		text.setTextIsSelectable(true);
++		ScrollView scroll = new ScrollView(this);
++		scroll.addView(text);
++		root.addView(scroll, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
++
++		LinearLayout buttons = new LinearLayout(this);
++		addButton(buttons, "Copiar informe", new View.OnClickListener() {
++			@Override
++			public void onClick(View v) {
++				ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
++				clipboard.setPrimaryClip(ClipData.newPlainText("Informe de Nexus", report));
++				Toast.makeText(ErrorActivity.this, "Informe copiado", Toast.LENGTH_SHORT).show();
++			}
++		});
++		addButton(buttons, "Cerrar", new View.OnClickListener() {
++			@Override
++			public void onClick(View v) {
++				finish();
++			}
++		});
++		root.addView(buttons);
++
++		setContentView(root);
++		getWindow().setLayout((int) (getResources().getDisplayMetrics().widthPixels * 0.92),
++				(int) (getResources().getDisplayMetrics().heightPixels * 0.85));
++	}
++
++	private void addButton(LinearLayout parent, String label, View.OnClickListener listener) {
++		Button button = new Button(this);
++		button.setText(label);
++		button.setOnClickListener(listener);
++		parent.addView(button, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
++	}
++}
+diff --git a/src/com/nexus/report/ErrorReporter.java b/src/com/nexus/report/ErrorReporter.java
+new file mode 100644
+index 0000000..3cc52af
+--- /dev/null
++++ b/src/com/nexus/report/ErrorReporter.java
+@@ -0,0 +1,178 @@
++package com.nexus.report;
++
++import android.app.ActivityManager;
++import android.content.Context;
++import android.content.Intent;
++import android.content.SharedPreferences;
++import android.content.pm.PackageManager;
++import android.os.Build;
++import android.util.Log;
++
++import java.io.BufferedReader;
++import java.io.ByteArrayOutputStream;
++import java.io.IOException;
++import java.io.InputStream;
++import java.io.InputStreamReader;
++import java.lang.reflect.Method;
++import java.text.SimpleDateFormat;
++import java.util.ArrayList;
++import java.util.Date;
++import java.util.List;
++import java.util.Locale;
++
++/**
++ * Turns crashes into a text report the player can copy.
++ * Java exceptions are shown at once. A native crash kills the process without running any
++ * code, so it is read back from Android's exit records on the next start (Android 11+).
++ */
++public final class ErrorReporter {
++	private static final String TAG = "NexusReport";
++	private static final String PREFS = "nexus_report";
++	private static final int MAX_CHARS = 40000;
++
++	// android.app.ApplicationExitInfo reason codes
++	private static final int REASON_CRASH = 4;
++	private static final int REASON_CRASH_NATIVE = 5;
++	private static final int REASON_ANR = 6;
++
++	private ErrorReporter() {
++	}
++
++	/** Catches uncaught Java exceptions in the game process. */
++	public static void install(final Context context) {
++		final Thread.UncaughtExceptionHandler previous = Thread.getDefaultUncaughtExceptionHandler();
++		Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
++			@Override
++			public void uncaughtException(Thread thread, Throwable error) {
++				try {
++					prefs(context).edit().putLong("javaShown", System.currentTimeMillis()).commit();
++					show(context, header(context, "Error de Java en el hilo " + thread.getName())
++							+ Log.getStackTraceString(error));
++					android.os.Process.killProcess(android.os.Process.myPid());
++				} catch (Throwable t) {
++					Log.e(TAG, "could not report", t);
++					if (previous != null) previous.uncaughtException(thread, error);
++				}
++			}
++		});
++	}
++
++	/** Shows the report of a crash from an earlier run, once. */
++	public static void showPreviousCrash(Context context) {
++		if (Build.VERSION.SDK_INT < 30) return;
++		try {
++			ActivityManager manager = (ActivityManager) context.getSystemService(Context.ACTIVITY_SERVICE);
++			Method method = ActivityManager.class.getMethod(
++					"getHistoricalProcessExitReasons", String.class, int.class, int.class);
++			List<?> exits = (List<?>) method.invoke(manager, context.getPackageName(), 0, 8);
++			long seen = prefs(context).getLong("seen", 0);
++			long javaShown = prefs(context).getLong("javaShown", 0);
++			for (Object exit : exits) { // newest first
++				if (!context.getPackageName().equals(call(exit, "getProcessName"))) continue;
++				long time = (Long) call(exit, "getTimestamp");
++				int reason = (Integer) call(exit, "getReason");
++				if (time <= seen) return;
++				if (reason != REASON_CRASH && reason != REASON_CRASH_NATIVE && reason != REASON_ANR) continue;
++				prefs(context).edit().putLong("seen", time).commit();
++				if (reason == REASON_CRASH && Math.abs(time - javaShown) < 15000) return;
++				show(context, describe(context, exit, reason, time));
++				return;
++			}
++		} catch (Exception e) {
++			Log.e(TAG, "could not read exit records", e);
++		}
++	}
++
++	private static String describe(Context context, Object exit, int reason, long time) throws Exception {
++		String kind = reason == REASON_CRASH_NATIVE ? "Cierre nativo (C++)"
++				: reason == REASON_ANR ? "La app dejo de responder" : "Error de Java";
++		StringBuilder out = new StringBuilder(header(context, kind));
++		out.append("Ocurrio: ").append(format(time)).append('\n');
++		out.append("Detalle: ").append(call(exit, "getDescription"))
++				.append(" (estado ").append(call(exit, "getStatus")).append(")\n");
++
++		InputStream trace = (InputStream) call(exit, "getTraceInputStream");
++		if (trace != null) {
++			try {
++				byte[] data = readAll(trace);
++				out.append("\n--- Traza ---\n");
++				// native traces are a protobuf tombstone, ANR traces are plain text
++				out.append(reason == REASON_CRASH_NATIVE ? Tombstone.describe(data) : new String(data, "UTF-8"));
++			} finally {
++				trace.close();
++			}
++		}
++		out.append("\n--- Registro de la app ---\n").append(ownLog((Integer) call(exit, "getPid")));
++		return out.toString();
++	}
++
++	/** Android only lets an app read its own log lines. */
++	private static String ownLog(int pid) {
++		List<String> lines = new ArrayList<String>();
++		try {
++			Process process = Runtime.getRuntime().exec(
++					new String[] {"logcat", "-d", "-v", "time", "--pid=" + pid, "*:I"});
++			BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
++			try {
++				String line;
++				while ((line = reader.readLine()) != null) {
++					lines.add(line);
++					if (lines.size() > 80) lines.remove(0);
++				}
++			} finally {
++				reader.close();
++			}
++		} catch (IOException e) {
++			return "(no disponible: " + e.getMessage() + ")";
++		}
++		StringBuilder out = new StringBuilder();
++		for (String line : lines) out.append(line).append('\n');
++		return out.length() == 0 ? "(vacio)" : out.toString();
++	}
++
++	private static String header(Context context, String kind) {
++		return "Nexus - informe de error\n"
++				+ "Tipo: " + kind + '\n'
++				+ "Fecha del informe: " + format(System.currentTimeMillis()) + '\n'
++				+ "Telefono: " + Build.MANUFACTURER + ' ' + Build.MODEL
++				+ ", Android " + Build.VERSION.RELEASE + ", " + Build.CPU_ABI + '\n'
++				+ "Nexus: " + version(context, context.getPackageName())
++				+ " | Minecraft: " + version(context, "com.mojang.minecraftpe") + "\n\n";
++	}
++
++	private static String version(Context context, String pkg) {
++		try {
++			return context.getPackageManager().getPackageInfo(pkg, 0).versionName;
++		} catch (PackageManager.NameNotFoundException e) {
++			return "no instalado";
++		}
++	}
++
++	private static String format(long time) {
++		return new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(new Date(time));
++	}
++
++	private static void show(Context context, String report) {
++		if (report.length() > MAX_CHARS) report = report.substring(0, MAX_CHARS) + "\n(recortado)";
++		Intent intent = new Intent(context, ErrorActivity.class);
++		intent.putExtra(ErrorActivity.EXTRA_REPORT, report);
++		intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
++		context.startActivity(intent);
++	}
++
++	private static Object call(Object target, String name) throws Exception {
++		return target.getClass().getMethod(name).invoke(target);
++	}
++
++	private static byte[] readAll(InputStream in) throws IOException {
++		ByteArrayOutputStream out = new ByteArrayOutputStream();
++		byte[] buffer = new byte[8192];
++		int read;
++		while ((read = in.read(buffer)) != -1) out.write(buffer, 0, read);
++		return out.toByteArray();
++	}
++
++	private static SharedPreferences prefs(Context context) {
++		return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
++	}
++}
+diff --git a/src/com/nexus/report/Tombstone.java b/src/com/nexus/report/Tombstone.java
+new file mode 100644
+index 0000000..7aeb941
+--- /dev/null
++++ b/src/com/nexus/report/Tombstone.java
+@@ -0,0 +1,117 @@
++package com.nexus.report;
++
++import java.io.UnsupportedEncodingException;
++import java.util.ArrayList;
++import java.util.List;
++
++/**
++ * Reads the few fields we need from Android's tombstone protobuf
++ * (system/core/debuggerd/proto/tombstone.proto): signal, abort message and
++ * the backtrace of the thread that crashed.
++ */
++final class Tombstone {
++	private Tombstone() {
++	}
++
++	static String describe(byte[] data) {
++		try {
++			StringBuilder out = new StringBuilder();
++			long tid = 0;
++			List<Field> threads = new ArrayList<Field>();
++			for (Field field : parse(data)) {
++				if (field.number == 6) tid = field.value;
++				if (field.number == 10) {
++					out.append("Senal:");
++					for (Field s : parse(field.bytes)) {
++						if (s.number == 2 || s.number == 4) out.append(' ').append(text(s.bytes));
++						if (s.number == 9) out.append(" en 0x").append(Long.toHexString(s.value));
++					}
++					out.append('\n');
++				}
++				if (field.number == 14) out.append("Abort: ").append(text(field.bytes)).append('\n');
++				if (field.number == 16) threads.add(field);
++			}
++			for (Field entry : threads) { // map<tid, Thread>
++				long key = 0;
++				byte[] thread = null;
++				for (Field f : parse(entry.bytes)) {
++					if (f.number == 1) key = f.value;
++					if (f.number == 2) thread = f.bytes;
++				}
++				if (key != tid || thread == null) continue;
++				int index = 0;
++				for (Field f : parse(thread)) {
++					if (f.number != 4) continue;
++					long pc = 0;
++					long offset = 0;
++					String function = "";
++					String file = "";
++					for (Field frame : parse(f.bytes)) {
++						if (frame.number == 1) pc = frame.value;
++						if (frame.number == 4) function = text(frame.bytes);
++						if (frame.number == 5) offset = frame.value;
++						if (frame.number == 6) file = text(frame.bytes);
++					}
++					out.append(String.format("#%02d pc %08x %s", index++, pc,
++							file.substring(file.lastIndexOf('/') + 1)));
++					if (function.length() > 0) out.append(" (").append(function).append('+').append(offset).append(')');
++					out.append('\n');
++				}
++			}
++			return out.toString();
++		} catch (RuntimeException e) {
++			return "(traza ilegible: " + e + ")\n";
++		}
++	}
++
++	private static final class Field {
++		int number;
++		long value;
++		byte[] bytes = new byte[0];
++	}
++
++	private static List<Field> parse(byte[] data) {
++		List<Field> fields = new ArrayList<Field>();
++		int[] at = {0};
++		while (at[0] < data.length) {
++			long key = varint(data, at);
++			Field field = new Field();
++			field.number = (int) (key >>> 3);
++			int wire = (int) (key & 7);
++			if (wire == 0) {
++				field.value = varint(data, at);
++			} else if (wire == 2) {
++				int length = (int) varint(data, at);
++				field.bytes = new byte[length];
++				System.arraycopy(data, at[0], field.bytes, 0, length);
++				at[0] += length;
++			} else if (wire == 1) {
++				at[0] += 8;
++			} else if (wire == 5) {
++				at[0] += 4;
++			} else {
++				throw new IllegalStateException("wire type " + wire);
++			}
++			fields.add(field);
++		}
++		return fields;
++	}
++
++	private static long varint(byte[] data, int[] at) {
++		long result = 0;
++		for (int shift = 0; shift < 64; shift += 7) {
++			byte b = data[at[0]++];
++			result |= (long) (b & 0x7f) << shift;
++			if (b >= 0) break;
++		}
++		return result;
++	}
++
++	private static String text(byte[] bytes) {
++		try {
++			return new String(bytes, "UTF-8");
++		} catch (UnsupportedEncodingException e) {
++			throw new IllegalStateException(e);
++		}
++	}
++}
+diff --git a/src/net/zhuoweizhang/mcpelauncher/BlockLauncher.java b/src/net/zhuoweizhang/mcpelauncher/BlockLauncher.java
+index 8630949..7845c53 100644
+--- a/src/net/zhuoweizhang/mcpelauncher/BlockLauncher.java
++++ b/src/net/zhuoweizhang/mcpelauncher/BlockLauncher.java
+@@ -8,6 +8,8 @@ public class BlockLauncher extends Application {
+ 	public void onCreate() {
+ 		Utils.setContext(getApplicationContext());
+ 		super.onCreate();
++		// Nexus: crash reports
++		com.nexus.report.ErrorReporter.install(getApplicationContext());
+ 		if (Build.VERSION.SDK_INT >= 14) {
+ 			registerActivityLifecycleCallbacks(new ThemeLifecycleCallbacks());
+ 		}

@@ -1,0 +1,1 @@
+- [Port de Nexus: estado](nexus-port-estado.md) — meta, como probar y ultimo fallo

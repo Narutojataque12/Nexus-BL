@@ -1,0 +1,17 @@
+# Archivos de Minecraft: nunca se publican
+*.apk
+Nexus-BL/jni/armeabi-v7a/
+# Firma de la app y compilados
+*.keystore
+Nexus-BL/obj/
+Nexus-BL/libs/armeabi-v7a/
+# Datos personales
+*.jsonl
+log.txt
+crash.txt
+copia-mundos/
+# Herramientas descargables
+herramientas/*
+!herramientas/cardview/
+!herramientas/probar.sh
+!herramientas/SymCheck.java

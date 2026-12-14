@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="net.zhuoweizhang.mcpelauncher" android:versionCode="1" android:versionName="0.1-nexus">
+    <uses-sdk android:minSdkVersion="16" android:targetSdkVersion="22" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <application android:name="net.zhuoweizhang.mcpelauncher.BlockLauncher"
+        android:icon="@drawable/ic_launcher" android:label="Nexus BL" android:extractNativeLibs="true">
+        <meta-data android:name="android.max_aspect" android:value="2.4" />
+        <activity android:name="com.mojang.minecraftpe.MainActivity"
+            android:configChanges="orientation|keyboardHidden|screenSize|keyboard|navigation"
+            android:screenOrientation="sensorLandscape"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
+            <meta-data android:name="android.app.lib_name" android:value="minecraftpe" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name="net.zhuoweizhang.mcpelauncher.api.ImportPatchActivity" android:theme="@style/BlockLauncherDarkTheme" />
+        <activity android:name="net.zhuoweizhang.mcpelauncher.api.ImportScriptActivity" android:theme="@style/BlockLauncherDarkTheme" />
+        <activity android:name="net.zhuoweizhang.mcpelauncher.api.ImportSkinActivity" android:theme="@style/BlockLauncherDarkTheme" />
+        <activity android:name="net.zhuoweizhang.mcpelauncher.api.ImportTexturepackActivity" android:theme="@style/BlockLauncherDarkTheme" />
+        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.AboutAppActivity" android:theme="@style/BlockLauncherDarkTheme" />
+        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.GetSubstrateActivity" android:theme="@style/BlockLauncherDarkTheme" />
+        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.MainMenuOptionsActivity" android:theme="@style/BlockLauncherDarkTheme" />
+        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.ManageAddonsActivity" android:theme="@style/BlockLauncherDarkTheme" />
+        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.ManagePatchesActivity" android:theme="@style/BlockLauncherDarkTheme" />
+        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.ManageScriptsActivity" android:theme="@style/BlockLauncherDarkTheme" />
+        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.ManageSkinsActivity" android:theme="@style/BlockLauncherDarkTheme" />
+        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.ManageTexturepacksActivity" android:theme="@style/BlockLauncherDarkTheme" />
+        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.MinecraftNotSupportedActivity" android:theme="@style/BlockLauncherDarkTheme" />
+        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.NerdyStuffActivity" android:theme="@style/BlockLauncherDarkTheme" />
+        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.NoMinecraftActivity" android:theme="@style/BlockLauncherDarkTheme" />
+        <activity android:name="net.zhuoweizhang.mcpelauncher.ui.TexturePacksActivity" android:theme="@style/BlockLauncherDarkTheme" />
+        <activity android:name="com.ipaulpro.afilechooser.FileChooserActivity" />
+        <activity android:name="com.nexus.report.ErrorActivity" android:process=":report" android:taskAffinity="" android:excludeFromRecents="true" android:theme="@android:style/Theme.DeviceDefault.Dialog" />
+    </application>
+</manifest>
