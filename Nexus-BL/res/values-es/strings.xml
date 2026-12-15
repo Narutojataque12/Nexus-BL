@@ -69,15 +69,15 @@ como eliminar archivos y acceso a internet."</string>
     <string name="copy_world_title">Guardar mundo</string>
     <string name="manage_patches_import">Importar</string>
     <string name="manage_patches_import_error">Error al importar parche</string>
-    <string name="manage_patches_too_many">Actualiza a BlockLauncher Pro para usar más de 3 parches.</string>
+    <string name="manage_patches_too_many">Actualiza a Nexus para usar más de 3 parches.</string>
     <string name="manage_patches_delete">Eliminar</string>
-    <string name="manage_patches_crash_safe_mode">BlockLauncher ha detectado un fallo reciente. El modo seguro ha sido activado para prevenir más fallos por mal funcionamiento de parches. En este modo, todos los parches han sido desactivados. ¿Deseas continuar en modo seguro sin parches o volver al modo normal?</string>
+    <string name="manage_patches_crash_safe_mode">Nexus ha detectado un fallo reciente. El modo seguro ha sido activado para prevenir más fallos por mal funcionamiento de parches. En este modo, todos los parches han sido desactivados. ¿Deseas continuar en modo seguro sin parches o volver al modo normal?</string>
     <string name="manage_patches_import_confirm">¿Deseas importar este parche?</string>
     <string name="manage_patches_import_done">Parche importado</string>
     <string name="manage_patches_enable">Activado</string>
     <string name="manage_patches_disable">Desactivado</string>
     <string name="manage_patches_disabled">(desactivado)</string>
-    <string name="manage_patches_invalid_patches">Estos parches no pueden ser activados porque no se encuentran en un formato que reconozca BlockLauncher:</string>
+    <string name="manage_patches_invalid_patches">Estos parches no pueden ser activados porque no se encuentran en un formato que reconozca Nexus:</string>
     <string name="manage_patches_info">Información</string>
     <string name="manage_patches_metadata">Autor</string>
     <string name="manage_patches_no_metadata">No hay información del autor disponible</string>
@@ -90,7 +90,7 @@ como eliminar archivos y acceso a internet."</string>
     <string name="script_imported">ModPE Script importado</string>
     <string name="manage_addons">Administrar complementos</string>
     <string name="get_pro">Actualizar a Pro</string>
-    <string name="about_about">Acerca de BlockLauncher</string>
+    <string name="about_about">Acerca de Nexus</string>
     <string name="about_copyright">Copyright © 2013–2014 Zhuowei Zhang</string>
     <string name="about_copyright_pro">Copyright © 2013–2014 Zhuowei Zhang. No distribuir sin permiso.</string>
     <string name="about_librarycredits">"Este programa usa librería de aFileChooser por Paul Burke. 
@@ -105,15 +105,15 @@ como eliminar archivos y acceso a internet."</string>
     <string name="about_pro_library_credits" />
     <string name="about_thankscommunity">"Esta aplicación ha sido posible gracias al trabajo de traductores talentosos, testers, y programadores. Gracias.
 Ve al foro de Minecraft para la lista de contribuidores."</string>
-    <string name="about_go_to_forums">Abrir Hilo de los foros de Minecraft para BlockLauncher</string>
-    <string name="no_minecraft_installed">BlockLauncher no ha encontrado un copia de Minecraft PE en tu dispositivo. Esta aplicación fue diseñada para parchear la versión full de Minecraft Pocket Edition de Mojang.</string>
-    <string name="firstlaunch_title">¡Bienvenido a BlockLauncher!</string>
-    <string name="firstlaunch_generic_intro">Gracias por probar BlockLauncher. BlockLauncher inicia tu copia de Minecraft Pocket Edition y añade características adicionales a través de parches, complementos, skins, y texturas.</string>
-    <string name="firstlaunch_jelly_bean">Tu dispositivo usa Android Jelly Bean o una versión nueva, entonces BlockLauncher no puede acceder a las texturas predeterminadas. Las texturas de demostración han sido activadas, entonces podrás probar el Launcher.</string>
-    <string name="firstlaunch_see_options">Para empezar con BlockLauncher, presiona el icono de la llave inglesa en la parte superior de la pantalla. Para más ayuda, visita el hilo de los foros de Minecraft.</string>
+    <string name="about_go_to_forums">Abrir Hilo de los foros de Minecraft para Nexus</string>
+    <string name="no_minecraft_installed">Nexus no ha encontrado un copia de Minecraft PE en tu dispositivo. Esta aplicación fue diseñada para parchear la versión full de Minecraft Pocket Edition de Mojang.</string>
+    <string name="firstlaunch_title">¡Bienvenido a Nexus!</string>
+    <string name="firstlaunch_generic_intro">Gracias por probar Nexus. Nexus inicia tu copia de Minecraft Pocket Edition y añade características adicionales a través de parches, complementos, skins, y texturas.</string>
+    <string name="firstlaunch_jelly_bean">Tu dispositivo usa Android Jelly Bean o una versión nueva, entonces Nexus no puede acceder a las texturas predeterminadas. Las texturas de demostración han sido activadas, entonces podrás probar el Launcher.</string>
+    <string name="firstlaunch_see_options">Para empezar con Nexus, presiona el icono de la llave inglesa en la parte superior de la pantalla. Para más ayuda, visita el hilo de los foros de Minecraft.</string>
     <string name="firstlaunch_help">Ayuda</string>
-    <string name="version_mismatch_message">BlockLauncher no tiene soporte sobre esta versión de Minecraft PE. Se iniciará en modo seguro temporalmente. Por favor revisa las actualizaciones de BlockLauncher, puede que haya sido añadido soporte en la nueva versión.</string>
-    <string name="feature_not_supported">Esta característica no está soportado por BlockLauncher aún.</string>
+    <string name="version_mismatch_message">Nexus no tiene soporte sobre esta versión de Minecraft PE. Se iniciará en modo seguro temporalmente. Por favor revisa las actualizaciones de Nexus, puede que haya sido añadido soporte en la nueva versión.</string>
+    <string name="feature_not_supported">Esta característica no está soportado por Nexus aún.</string>
     <string name="hovercar_title">Administrador de parches en juego</string>
     <string name="hovercar_live_patch">Parchear mods en juego</string>
     <string name="hovercar_options">Opciones de Launcher (reinicio requerido)</string>
@@ -123,31 +123,31 @@ Ve al foro de Minecraft para la lista de contribuidores."</string>
     <string name="script_import_from">Importar script desde</string>
     <string name="script_import_from_local">Almacenamiento local</string>
     <string name="script_import_from_cfgy">"Treebl's oficial repo"</string>
-    <string name="script_import_from_bl_repo">BlockLauncher testing repo</string>
+    <string name="script_import_from_bl_repo">Nexus testing repo</string>
     <string name="script_import_from_url">Dirección Web</string>
     <string name="script_import_from_clipboard">Portapapeles</string>
     <string name="script_import_from_clipboard_name">Ingresa el nombre del script</string>
     <string name="script_import_from_clipboard_code">Importar Código</string>
     <string name="script_import_from_cfgy_id">Ingresa la ID del script a importar</string>
     <string name="script_import_from_url_enter">Ingresa la dirección del script a importar</string>
-    <string name="script_import_too_many">Actualiza a BlockLauncher Pro para parchear más de un script al mismo tiempo</string>
+    <string name="script_import_too_many">Actualiza a Nexus para parchear más de un script al mismo tiempo</string>
     <string name="script_execution_error">Un error ha ocurrido en ModPE Script</string>
     <string name="script_disabled_in_multiplayer">Tus ModPE Scripts ha sido desactivado para el multijugador. Serán activados nuevamente cuándo te desconectes del server.</string>
     <string name="script_minecraft_version_incompatible">Los ModPE scripts no estan soportados en tu versión de Minecraft PE. Varios método de los scripts pueden no funcionar, o pueden hacer que el launcher falle. Úsalos bajo tu propio riesgo.</string>
-    <string name="script_import_from_intent_warning">¿Quieres importar este script? Se obtendrá acceso a los mismos recursos que BlockLauncher, incluyendo potencialmente tus contraseñas y otra información sensible.</string>
+    <string name="script_import_from_intent_warning">¿Quieres importar este script? Se obtendrá acceso a los mismos recursos que Nexus, incluyendo potencialmente tus contraseñas y otra información sensible.</string>
     <string name="script_view_source">Ver fuente</string>
     <string name="script_too_many_errors">ha sido desactivado porque se encontró muchos errores. Lo siento!</string>
     <string name="take_screenshot">Tomar captura de pantalla</string>
     <string name="take_screenshot_requires_modpe_script">"El soporte de ModPE Script es requerido para tomar capturas de pantalla. 
 Puedes activar el soporte de ModPE Script en la página de Opciones de Launcher."</string>
     <string name="screenshot_saved_as">Guardar captura de pantalla como</string>
-    <string name="selinux_broke_everything">"Desafortunadamente, BlockLauncher no puede funcionar en tu dispositivo como un software seguro, como en dispositivos Samsung con Knox o SELinux, está previniendo los parches en tiempo real. 
+    <string name="selinux_broke_everything">"Desafortunadamente, Nexus no puede funcionar en tu dispositivo como un software seguro, como en dispositivos Samsung con Knox o SELinux, está previniendo los parches en tiempo real.
 
-Estamos trabajando en una solución para esto, pero esto requiere tiempo, las funciones de BlockLauncher están limitadas al parchear .mod y cargando paquetes de texturas. 
+Estamos trabajando en una solución para esto, pero esto requiere tiempo, las funciones de Nexus están limitadas al parchear .mod y cargando paquetes de texturas.
 
 ModPE scripts no pueden ser cargados, y todos los parches .mod requieren reinicio."</string>
-    <string name="permlab_mcpelauncher_addon">BlockLauncher Complemento</string>
-    <string name="permdesc_mcpelauncher_addon">Permite a la aplicación ser cargada como un complemento dentro de BlockLauncher. Esto significa que esa aplicación puede acceder a la red, almacenamiento, y hacer cualquier cosa que Minecraft PE tenga permiso para hacer.</string>
+    <string name="permlab_mcpelauncher_addon">Nexus Complemento</string>
+    <string name="permdesc_mcpelauncher_addon">Permite a la aplicación ser cargada como un complemento dentro de Nexus. Esto significa que esa aplicación puede acceder a la red, almacenamiento, y hacer cualquier cosa que Minecraft PE tenga permiso para hacer.</string>
     <string name="hovercar_insert_text_backspace">Insertar retroceso</string>
     <string name="hovercar_start_recording">Iniciar grabación</string>
     <string name="hovercar_stop_recording">Detener grabación</string>
@@ -165,8 +165,8 @@ ModPE scripts no pueden ser cargados, y todos los parches .mod requieren reinici
     <string name="nerdy_stuff_set_skin">Poner skin en /sdcard/skin.png</string>
     <string name="nerdy_stuff_secret">Sólo personal autorizado</string>
     <string name="pref_other_title">Otro</string>
-    <string name="pref_zz_legacy_live_patch">Usar el viejo código de parches en tiempo real de BlockLauncher 1.6.8</string>
-    <string name="pref_zz_legacy_live_patch_summary">Activar si BlockLauncher deja de trabajar después de la actualización v1.6.9.</string>
+    <string name="pref_zz_legacy_live_patch">Usar el viejo código de parches en tiempo real de Nexus 1.6.8</string>
+    <string name="pref_zz_legacy_live_patch_summary">Activar si Nexus deja de trabajar después de la actualización v1.6.9.</string>
     <string name="previous_command">Anterior</string>
     <string name="next_command">Siguiente</string>
     <string name="pref_zz_command_history">Activar historial de comandos en la pantalla de chat</string>
@@ -180,24 +180,24 @@ ModPE scripts no pueden ser cargados, y todos los parches .mod requieren reinici
     <string name="advertising_privacy_policy">Publicidad política de privacidad</string>
     <string name="about_kamcord_credits">Cierta funcionalidad de captura de video y audio es proporcionado por Kamcord™ (kamcord.com), y el uso de tal funcionalidad está sujeta a los Términos de Uso de Kamcord (kamcord.com/tos) y Política de Privacidad (kamcord.com/privacy)</string>
     <string name="about_fmod_credits">Motor de audio : FMOD Studio por Firelight Technologies</string>
-    <string name="get_substrate_explanation">Necesitas instalar la app Sustrato para usar BlockLauncher. (No necesitas configurarla, y no necesita acceso root: sólo necesitas intalarla.)</string>
+    <string name="get_substrate_explanation">Necesitas instalar la app Sustrato para usar Nexus. (No necesitas configurarla, y no necesita acceso root: sólo necesitas intalarla.)</string>
     <string name="get_substrate_button">Obtener Sustrato</string>
     <string name="texture_entry_up">Arriba</string>
     <string name="texture_entry_down">Abajo</string>
     <string name="texture_entry_remove">Remover</string>
     <string name="about_oss_license_info">Ver librería de licencias</string>
     <string name="pref_zz_signal_handler">Escribir los registros de fallos al almacenamiento compartido</string>
-    <string name="minecraft_version_not_supported">"Esta versión de Minecraft PE no está soportada por BlockLauncher.
-Tienes Minecraft PE MINECRAFT_VERSION, pero BlockLauncher sólo soporta Minecraft PE SUPPORTED_VERSION. Por favor, actualiza tu copia de Minecraft PE."</string>
+    <string name="minecraft_version_not_supported">"Esta versión de Minecraft PE no está soportada por Nexus.
+Tienes Minecraft PE MINECRAFT_VERSION, pero Nexus sólo soporta Minecraft PE SUPPORTED_VERSION. Por favor, actualiza tu copia de Minecraft PE."</string>
     <string name="pref_zz_use_controller">Usar control</string>
-    <string name="purchase_extras_package">Necesitas comprar BlockLauncher paquete de extras para usar esta característica.</string>
-    <string name="minecraft_wrong_arch">"Desafortunadamente la versión de Minecraft PE en este dispositivo no es compatible con BlockLauncher. Por favor instala Minecraft PE para procesadores ARCH.
+    <string name="purchase_extras_package">Necesitas comprar Nexus paquete de extras para usar esta característica.</string>
+    <string name="minecraft_wrong_arch">"Desafortunadamente la versión de Minecraft PE en este dispositivo no es compatible con Nexus. Por favor instala Minecraft PE para procesadores ARCH.
 (Probablemente no has comprado Minecraft: en ese caso, compra una versión legítima de Minecraft, el cual sería compatible con procesadores ARCH)"</string>
     <string name="addons_wrong_arch">Los complementos ADDONS no pueden ser cargados ya que no soportan procesadores ARCH.</string>
     <string name="pref_zz_theme_dark">Usar tema oscuro</string>
     <string name="pref_zz_reimport_scripts">Re-importar scripts modificados al inciar</string>
     <string name="manage_scripts_reimported_toast">Re importado</string>
-    <string name="manage_scripts_reimport_enable_dialog">"Para que esta característica funcione, necesitas re importar cada uno de los scripts manualmente, entonces BlockLauncher podrá recordar las locaciones originales.
+    <string name="manage_scripts_reimport_enable_dialog">"Para que esta característica funcione, necesitas re importar cada uno de los scripts manualmente, entonces Nexus podrá recordar las locaciones originales.
 Re-importar scripts automáticamente podría causar riesgos de seguridad. Desactiva esta característica si no la necesitas."</string>
     <string name="textures_clear_script_texture_overrides_success">Limpiado script de textura anulada</string>
     <string name="no_minecraft_learn_more">Más información</string>

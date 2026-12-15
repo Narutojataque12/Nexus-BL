@@ -67,16 +67,16 @@
     <string name="copy_world_title">Welt speichern</string>
     <string name="manage_patches_import">Importieren</string>
     <string name="manage_patches_import_error">Patch konnte nicht importiert werden</string>
-    <string name="manage_patches_too_many">Zu BlockLauncher Pro um mehr als 3 Patches zu nutzen.</string>
+    <string name="manage_patches_too_many">Zu Nexus um mehr als 3 Patches zu nutzen.</string>
     <string name="manage_patches_delete">Löschen</string>
-    <string name="manage_patches_crash_safe_mode">BlockLauncher hat einen Crash erkannt. Um weitere Abstürze zu verhindern, wurde der Sichere Modus aktiviert. Dadurch sind alle Patches deaktiviert.
+    <string name="manage_patches_crash_safe_mode">Nexus hat einen Crash erkannt. Um weitere Abstürze zu verhindern, wurde der Sichere Modus aktiviert. Dadurch sind alle Patches deaktiviert.
 Willst du im Sicheren Modus bleiben oder in den normalen Modus zurückkehren</string>
     <string name="manage_patches_import_confirm">Willst du diesen Patch importieren?</string>
     <string name="manage_patches_import_done">Patch importiert</string>
     <string name="manage_patches_enable">Aktivieren</string>
     <string name="manage_patches_disable">Deaktivieren</string>
     <string name="manage_patches_disabled">(deaktiviert)</string>
-    <string name="manage_patches_invalid_patches">Dieses Format wird nicht von BlockLauncher unterstützt</string>
+    <string name="manage_patches_invalid_patches">Dieses Format wird nicht von Nexus unterstützt</string>
     <string name="manage_patches_info">Information</string>
     <string name="manage_patches_metadata">Autor</string>
     <string name="manage_patches_no_metadata">Keine Autorinformationen vorhanden</string>
@@ -89,7 +89,7 @@ Willst du im Sicheren Modus bleiben oder in den normalen Modus zurückkehren</st
     <string name="script_imported">ModPE Script importiert</string>
     <string name="manage_addons">Verwalte addons</string>
     <string name="get_pro">Zur Pro-Version upgraden</string>
-    <string name="about_about">Über BlockLauncher</string>
+    <string name="about_about">Über Nexus</string>
     <string name="about_copyright">Copyright &#169; 2013&#8211;2014 Zhuowei Zhang</string>
     <string name="about_copyright_pro">Copyright &#169; 2013&#8211;2014 Zhuowei Zhang. Nicht ohne Erlaubnis weiterverteilen.</string>
     <string name="about_librarycredits">Dieses Programm nutzt die aFileChooser library von Paul Burke. \n
@@ -102,15 +102,15 @@ Willst du im Sicheren Modus bleiben oder in den normalen Modus zurückkehren</st
 	For full licensing information, check the Minecraft Forums thread.\n</string>
     <string name="about_pro_library_credits"></string>
     <string name="about_thankscommunity">Diese App konnte nur durch die Hilfe vieler talentierter Programmierer, Übersetzer und Testern entwickelt werden.\nIn dem Minecraft Forum gibt es eine vollständige Liste aller Helfer.</string>
-    <string name="about_go_to_forums">Öffnet das BlockLauncher Forum im Minecraft Forum</string>
-    <string name="no_minecraft_installed">BlockLauncher könnte kein installiertes Minecraft PE finden. Diese App kann nur die Vollversion von der Mincraft Pocket Edition von Mojang patchen.</string>
-    <string name="firstlaunch_title">Willkommen zu BlockLauncher!</string>
-    <string name="firstlaunch_generic_intro">Danke für das Testen von BlockLauncher. BlockLauncher erweitert Minecraft PE um Patches, Texturen und Skins.</string>
+    <string name="about_go_to_forums">Öffnet das Nexus Forum im Minecraft Forum</string>
+    <string name="no_minecraft_installed">Nexus könnte kein installiertes Minecraft PE finden. Diese App kann nur die Vollversion von der Mincraft Pocket Edition von Mojang patchen.</string>
+    <string name="firstlaunch_title">Willkommen zu Nexus!</string>
+    <string name="firstlaunch_generic_intro">Danke für das Testen von Nexus. Nexus erweitert Minecraft PE um Patches, Texturen und Skins.</string>
     <string name="firstlaunch_jelly_bean">Dieses Gerät besitzt Android Jelly Bean oder neues, sodass die normalen Texturen nicht verwendet werden können. Das Demotexturenpaket wurde aktiviert.</string>
-    <string name="firstlaunch_see_options">Um mit BlockLauncher zu arbeiten, tippe auf das Werkzeugsymbol oben. Weiter Hilfe gibt es im MinecraftForum.</string>
+    <string name="firstlaunch_see_options">Um mit Nexus zu arbeiten, tippe auf das Werkzeugsymbol oben. Weiter Hilfe gibt es im MinecraftForum.</string>
     <string name="firstlaunch_help">Hilfe</string>
-    <string name="version_mismatch_message">Diese Version von Minecraft wird nicht unterstützt. BlockLauncher startet im Sicheren Modus. Diese Version wird vielleicht in neueren Updates von BlockLauncher unterstützt.</string>
-    <string name="feature_not_supported">Diese Funktion wird derzeit nicht in BlockLauncher unterstützt.</string>
+    <string name="version_mismatch_message">Diese Version von Minecraft wird nicht unterstützt. Nexus startet im Sicheren Modus. Diese Version wird vielleicht in neueren Updates von Nexus unterstützt.</string>
+    <string name="feature_not_supported">Diese Funktion wird derzeit nicht in Nexus unterstützt.</string>
     <string name="hovercar_title">In-game Patch manager</string>
     <string name="hovercar_live_patch">Patch mods im Spiel</string>
     <string name="hovercar_options">Launcher Einstellungen (Neustart erforderlich)</string>
@@ -120,27 +120,27 @@ Willst du im Sicheren Modus bleiben oder in den normalen Modus zurückkehren</st
     <string name="script_import_from">Scripts importieren von</string>
     <string name="script_import_from_local">Lokaler Speicher</string>
     <string name="script_import_from_cfgy">Treebl\'s official repo</string>
-    <string name="script_import_from_bl_repo">BlockLauncher testing repo</string>
+    <string name="script_import_from_bl_repo">Nexus testing repo</string>
     <string name="script_import_from_url">Webadresse</string>
     <string name="script_import_from_clipboard">Zwischenablage</string>
     <string name="script_import_from_clipboard_name">Scriptname</string>
     <string name="script_import_from_clipboard_code">Code</string>
     <string name="script_import_from_cfgy_id">Script ID eingeben:</string>
     <string name="script_import_from_url_enter">Script URL angeben</string>
-    <string name="script_import_too_many">Nur die Pro-Version von BlockLauncher unterstützt mehr als ein Script.</string>
+    <string name="script_import_too_many">Nur die Pro-Version von Nexus unterstützt mehr als ein Script.</string>
     <string name="script_execution_error">Fehler bei der Ausführungen eines ModPE Scriptes</string>
     <string name="script_disabled_in_multiplayer">ModPE Scripts werden im Mehrspieler-Modus deaktiviert, da sie oft abstürzen. Nach getrennter Verbindung werden sie wieder aktiviert.</string>
     <string name="script_minecraft_version_incompatible">In dieser Version werden ModPE Scripts nicht unterstützt. Benutzung auf eigenes Risiko.</string>
-    <string name="script_import_from_intent_warning">Dieses Script kann auf sensibile Informationen zugreifen, da es die selben Ressourcen wie BlockLauncher nutzt. Willst du es wirklich importieren?</string>
+    <string name="script_import_from_intent_warning">Dieses Script kann auf sensibile Informationen zugreifen, da es die selben Ressourcen wie Nexus nutzt. Willst du es wirklich importieren?</string>
     <string name="script_view_source">Quelle ansehen</string>
     <string name="script_too_many_errors">wurde deaktiviert, da es zu viele Fehler hervorgerufen hat.</string>
     <string name="take_screenshot">Screenshot machen.</string>
     <string name="take_screenshot_requires_modpe_script">ModPE Script support is required to take screenshots. \nYou can enable ModPE Script support in the Launcher Options page.</string>
     <string name="screenshot_saved_as">Saved screenshot as</string>
-    <string name="selinux_broke_everything">Unfortunately, BlockLauncher cannot run on your device as security software on your phone, such as Samsung Knox or SELinux, is preventing live patching. \n\n
-We are working on a fix for this, but in the meantime, BlockLauncher functions are limited to patching .mods and loading texture packs. \n\nModPE scripts cannot be loaded, and all .mod patches require a restart.</string>
-    <string name="permlab_mcpelauncher_addon">BlockLauncher Addon</string>
-    <string name="permdesc_mcpelauncher_addon">Erlaubt der App als Addon für BlockLauncher zu laufen. Es hat die gleichen Erlaubnisse wie Minecraft PE, es kann also beispielsweie auf das Internet oder den Speicher zugreifen.</string>
+    <string name="selinux_broke_everything">Unfortunately, Nexus cannot run on your device as security software on your phone, such as Samsung Knox or SELinux, is preventing live patching. \n\n
+We are working on a fix for this, but in the meantime, Nexus functions are limited to patching .mods and loading texture packs. \n\nModPE scripts cannot be loaded, and all .mod patches require a restart.</string>
+    <string name="permlab_mcpelauncher_addon">Nexus Addon</string>
+    <string name="permdesc_mcpelauncher_addon">Erlaubt der App als Addon für Nexus zu laufen. Es hat die gleichen Erlaubnisse wie Minecraft PE, es kann also beispielsweie auf das Internet oder den Speicher zugreifen.</string>
     <string name="hovercar_insert_text_backspace">Backspace einfügen</string>
     <string name="textures_select">Auswählen</string>
     <string name="textures_demo">Demo</string>
@@ -156,7 +156,7 @@ We are working on a fix for this, but in the meantime, BlockLauncher functions a
     <string name="nerdy_stuff_set_skin">Setze Skin zu /sdcard/skin.png</string>
     <string name="nerdy_stuff_secret">Authorized personnel only</string>
     <string name="pref_other_title">Anderes</string>
-    <string name="pref_zz_legacy_live_patch">Use old live patching code from BlockLauncher 1.6.8</string>
-    <string name="pref_zz_legacy_live_patch_summary">Turn this on if BlockLauncher stopped working after the 1.6.9 update.</string>
+    <string name="pref_zz_legacy_live_patch">Use old live patching code from Nexus 1.6.8</string>
+    <string name="pref_zz_legacy_live_patch_summary">Turn this on if Nexus stopped working after the 1.6.9 update.</string>
 
 </resources>

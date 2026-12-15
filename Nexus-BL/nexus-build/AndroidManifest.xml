@@ -8,7 +8,7 @@
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <application android:name="net.zhuoweizhang.mcpelauncher.BlockLauncher"
-        android:icon="@drawable/ic_launcher" android:label="Nexus BL" android:extractNativeLibs="true">
+        android:icon="@drawable/nexus_icon" android:label="Nexus" android:extractNativeLibs="true">
         <meta-data android:name="android.max_aspect" android:value="2.4" />
         <activity android:name="com.mojang.minecraftpe.MainActivity"
             android:configChanges="orientation|keyboardHidden|screenSize|keyboard|navigation"

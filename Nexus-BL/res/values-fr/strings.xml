@@ -61,14 +61,14 @@
     <string name="manage_patches_import_error">Échec de l\'import du mods</string>
     <string name="manage_patches_too_many">Mettez à jour vers la PRO pour patcher plus de 3 mods</string>
     <string name="manage_patches_delete">Supprimer</string>
-    <string name="manage_patches_crash_safe_mode">BlockLauncher a détecté un accident récent. Le Mode sans échec a été activé pour éviter d\'autres accidents par mauvaise conduite des mods. Dans ce mode, tous les mods sont désactivés.
+    <string name="manage_patches_crash_safe_mode">Nexus a détecté un accident récent. Le Mode sans échec a été activé pour éviter d\'autres accidents par mauvaise conduite des mods. Dans ce mode, tous les mods sont désactivés.
 Voulez-vous continuer en mode sans échec sans rien ou revenir en mode de correction normale?</string>
     <string name="manage_patches_import_confirm">Voulez vous importer ce mod ?</string>
     <string name="manage_patches_import_done">Mod importé</string>
     <string name="manage_patches_enable">Activer</string>
     <string name="manage_patches_disable">Désactivé</string>
     <string name="manage_patches_disabled">(Désactivé)</string>
-    <string name="manage_patches_invalid_patches">Ces mods ne peuvent pas être patchés , car ils ne sont pas dans un format que BlockLauncher reconnaît:</string>
+    <string name="manage_patches_invalid_patches">Ces mods ne peuvent pas être patchés , car ils ne sont pas dans un format que Nexus reconnaît:</string>
     <string name="manage_patches_info">Informations</string>
     <string name="manage_patches_metadata">Auteur</string>
     <string name="manage_patches_no_metadata">Aucune information disponible sur l\'auteur</string>
@@ -76,7 +76,7 @@ Voulez-vous continuer en mode sans échec sans rien ou revenir en mode de correc
     <string name="skin_imported">Skin set</string>
     <string name="manage_addons">Gérer add-on</string>
     <string name="get_pro">Acheter la PRO</string>
-    <string name="about_about">A propos de BlockLauncher</string>
+    <string name="about_about">A propos de Nexus</string>
     <string name="about_copyright">Copyright  2013&#8211;2014 Zhuowei Zhang</string>
     <string name="about_copyright_pro">Droits d\'auteur 2013&#8211;2014 Zhuowei Zhang. Ne pas distribuer sans autorisation.</string>
     <string name="about_librarycredits">Ce programme utilise la bibliothèque aFileChooser par Paul Burke.\n
@@ -89,15 +89,15 @@ Ce programme contient une copie du moteur Rhino JavaScript du projet Mozilla.\n
 Pour des informations complètes de licences, consultez les forums Minecraft fil.\n</string>
     <string name="about_pro_library_credits"/>
     <string name="about_thankscommunity">Cette application a été rendue possible par le travail de plusieurs traducteurs talentueux, les testeurs et programmeurs. Je vous remercie. \nRegardez les forums Minecraft fil pour une liste des contributeurs.</string>
-    <string name="about_go_to_forums">Ouvrir les sujet minecraft pour BlockLauncher</string>
-    <string name="no_minecraft_installed">BlockLauncher ne peut pas trouver une copie de Minecraft PE sur votre appareil. Cette application est conçue pour patcher la version complète de Minecraft Pocket Edition par Mojang.</string>
-    <string name="firstlaunch_title">Bienvenue sur BlockLauncher!</string>
+    <string name="about_go_to_forums">Ouvrir les sujet minecraft pour Nexus</string>
+    <string name="no_minecraft_installed">Nexus ne peut pas trouver une copie de Minecraft PE sur votre appareil. Cette application est conçue pour patcher la version complète de Minecraft Pocket Edition par Mojang.</string>
+    <string name="firstlaunch_title">Bienvenue sur Nexus!</string>
     <string name="firstlaunch_generic_intro">Merci d\'utiliser block launcher&#8230; Merci à vous de contribuer à l\'app</string>
-    <string name="firstlaunch_jelly_bean">Votre appareil fonctionne avec Android Jelly Bean ou plus récent, de sorte BlockLauncher ne peut pas accéder les textures par défaut. Le pack de texture de démonstration a été activé afin que vous puissiez tester le lanceur.</string>
-    <string name="firstlaunch_see_options">Pour commencer à BlockLauncher, appuyez sur l\'icône de la clé en haut de l\'écran. Pour plus d\'aide, visitez le fil Minecraft Forum.</string>
+    <string name="firstlaunch_jelly_bean">Votre appareil fonctionne avec Android Jelly Bean ou plus récent, de sorte Nexus ne peut pas accéder les textures par défaut. Le pack de texture de démonstration a été activé afin que vous puissiez tester le lanceur.</string>
+    <string name="firstlaunch_see_options">Pour commencer à Nexus, appuyez sur l\'icône de la clé en haut de l\'écran. Pour plus d\'aide, visitez le fil Minecraft Forum.</string>
     <string name="firstlaunch_help">Aide</string>
-    <string name="version_mismatch_message">Cette version de Minecraft PE n\'est pas supporté par BlockLauncher. BlockLauncher se déroulera en mode sans échec temporaire. S\'il vous plaît vérifier les mises à jour de BlockLauncher comme support peut être ajouté dans une version plus récente.</string>
-    <string name="feature_not_supported">Cette fonctionnalité n\'est pas encore pris en charge dans BlockLauncher.</string>
+    <string name="version_mismatch_message">Cette version de Minecraft PE n\'est pas supporté par Nexus. Nexus se déroulera en mode sans échec temporaire. S\'il vous plaît vérifier les mises à jour de Nexus comme support peut être ajouté dans une version plus récente.</string>
+    <string name="feature_not_supported">Cette fonctionnalité n\'est pas encore pris en charge dans Nexus.</string>
     <string name="hovercar_title">In-game patch manager</string>
     <string name="hovercar_live_patch">Patcher mods en jeux</string>
     <string name="hovercar_options">Launcher options (restart required)</string>
@@ -107,7 +107,7 @@ Pour des informations complètes de licences, consultez les forums Minecraft fil
     <string name="script_import_from">Importer script de</string>
     <string name="script_import_from_local">Depuis SD</string>
     <string name="script_import_from_cfgy">Repo officiel de Treebl\'s</string>
-    <string name="script_import_from_bl_repo">Repo test pour BlockLauncher</string>
+    <string name="script_import_from_bl_repo">Repo test pour Nexus</string>
     <string name="script_import_from_url">Adresse WEB</string>
     <string name="script_import_from_clipboard">Presse papier</string>
     <string name="script_import_from_clipboard_name">Entrer un nom pour le script</string>
@@ -124,8 +124,8 @@ Pour des informations complètes de licences, consultez les forums Minecraft fil
     <string name="take_screenshot">Prendre un screenshot</string>
     <string name="take_screenshot_requires_modpe_script">L\'option modPE doit être activée pour prendre un screenshot.\nVous pouvez l\'activer dans les options de block launcher</string>
     <string name="screenshot_saved_as">Screenshot sauvergardé dans:</string>
-    <string name="selinux_broke_everything">Malheureusement, BlockLauncher ne peut pas fonctionner sur votre appareil en tant que logiciel de sécurité sur votre téléphone, tels que Samsung Knox ou SELinux, est la prévention de brassage en direct. \ N \ n
-Nous travaillons sur un correctif pour cela, mais dans l\'intervalle, les fonctions BlockLauncher sommes limités à la correction. Mods et packs de textures de chargement. Scripts \ n \ nModPE ne peuvent pas être chargés, et tous les correctifs. Mod nécessitera un redémarrage.</string>
-    <string name="permlab_mcpelauncher_addon">Add-on BlockLauncher</string>
-    <string name="permdesc_mcpelauncher_addon">Permet à l\'application d\'être chargé comme un addon dans BlockLauncher. Cela signifie que cette application peut accéder au réseau, le stockage, et faire quelque chose Minecraft PE a la permission de le faire.</string>
+    <string name="selinux_broke_everything">Malheureusement, Nexus ne peut pas fonctionner sur votre appareil en tant que logiciel de sécurité sur votre téléphone, tels que Samsung Knox ou SELinux, est la prévention de brassage en direct. \ N \ n
+Nous travaillons sur un correctif pour cela, mais dans l\'intervalle, les fonctions Nexus sommes limités à la correction. Mods et packs de textures de chargement. Scripts \ n \ nModPE ne peuvent pas être chargés, et tous les correctifs. Mod nécessitera un redémarrage.</string>
+    <string name="permlab_mcpelauncher_addon">Add-on Nexus</string>
+    <string name="permdesc_mcpelauncher_addon">Permet à l\'application d\'être chargé comme un addon dans Nexus. Cela signifie que cette application peut accéder au réseau, le stockage, et faire quelque chose Minecraft PE a la permission de le faire.</string>
 </resources>

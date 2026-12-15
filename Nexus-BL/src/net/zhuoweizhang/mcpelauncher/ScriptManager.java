@@ -273,6 +273,7 @@ public class ScriptManager {
 	}
 
 	public static void callScriptMethod(String functionName, Object... args) {
+		if (androidContext != null && !"modTick".equals(functionName) && androidContext.getSharedPreferences("nexus", 0).getBoolean("trace",false)) com.nexus.ui.Reports.event(functionName);
 		if (!scriptingEnabled)
 			return; // No script loading/callbacks when in a remote world
 		Context ctx = Context.enter();
@@ -933,6 +934,7 @@ public class ScriptManager {
 	}
 
 	protected static void loadEnabledScripts() throws IOException {
+		com.nexus.ui.Engine.load(androidContext);
 		for (String name : enabledScripts) {
 			// load all scripts into the script interpreter
 			File file = getScriptFile(name);
@@ -1701,6 +1703,7 @@ public class ScriptManager {
 	}
 
 	private static void dumpScriptError(Throwable t) {
+        com.nexus.ui.Reports.save(androidContext,Log.getStackTraceString(t));
 		if (scriptErrorStream == null) scriptErrorStream = new AndroidPrintStream(android.util.Log.ERROR, "ScriptError");
 		t.printStackTrace(scriptErrorStream);
 	}

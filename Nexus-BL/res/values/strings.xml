@@ -4,7 +4,7 @@
     <string name="textOn" translatable="false" tools:ignore="MissingTranslation">ON</string>
     <string name="textOff" translatable="false" tools:ignore="MissingTranslation">OFF</string>
     <!-- Do not translate the app name, as I prefer the name to be consistent. Just remove the app_name line in the translations. -->
-    <string name="app_name" translatable="false" tools:ignore="MissingTranslation">BlockLauncher</string>
+    <string name="app_name" translatable="false" tools:ignore="MissingTranslation">Nexus</string>
     <string name="pref_ctrl_touchscreen">Use Touchscreen</string>
     <string name="pref_ctrl_touchscreen_summary">If you are not using an Xperia Play, check this</string>
     <string name="pref_mp_username">Multiplayer Username</string>
@@ -71,16 +71,16 @@
     <string name="copy_world_title">Save world</string>
     <string name="manage_patches_import">Import</string>
     <string name="manage_patches_import_error">Failed to import patch</string>
-    <string name="manage_patches_too_many">Upgrade to BlockLauncher Pro to patch more than 3 patches</string>
+    <string name="manage_patches_too_many">Upgrade to Nexus to patch more than 3 patches</string>
     <string name="manage_patches_delete">Delete</string>
-    <string name="manage_patches_crash_safe_mode">BlockLauncher has detected a recent crash. Safe Mode has been enabled to prevent further crashes by misbehaving patches. In this mode, all patches are disabled.
+    <string name="manage_patches_crash_safe_mode">Nexus has detected a recent crash. Safe Mode has been enabled to prevent further crashes by misbehaving patches. In this mode, all patches are disabled.
 Do you want to continue in Safe Mode without patches or return to normal patching mode?</string>
     <string name="manage_patches_import_confirm">Do you want to import this patch?</string>
     <string name="manage_patches_import_done">Patch imported</string>
     <string name="manage_patches_enable">Enable</string>
     <string name="manage_patches_disable">Disable</string>
     <string name="manage_patches_disabled">(disabled)</string>
-    <string name="manage_patches_invalid_patches">These patches cannot be patched because they are not in a format that BlockLauncher recognizes:</string>
+    <string name="manage_patches_invalid_patches">These patches cannot be patched because they are not in a format that Nexus recognizes:</string>
     <string name="manage_patches_info">Information</string>
     <string name="manage_patches_metadata">Author</string>
     <string name="manage_patches_no_metadata">No author information available</string>
@@ -93,7 +93,7 @@ Do you want to continue in Safe Mode without patches or return to normal patchin
     <string name="script_imported">ModPE Script imported</string>
     <string name="manage_addons">Manage addons</string>
     <string name="get_pro">Upgrade to Pro</string>
-    <string name="about_about">About BlockLauncher</string>
+    <string name="about_about">About Nexus</string>
     <string name="about_copyright">Copyright &#169; 2013&#8211;2017 Zhuowei Zhang</string>
     <string name="about_copyright_pro">Copyright &#169; 2013&#8211;2017 Zhuowei Zhang. Do not distribute without permission.</string>
     <string name="about_librarycredits">This program uses the aFileChooser library by Paul Burke. \n
@@ -106,15 +106,15 @@ This program contains a copy of the Rhino JavaScript engine from the Mozilla pro
 For full licensing information, check the Minecraft Forums thread.\n</string>
     <string name="about_pro_library_credits"></string>
     <string name="about_thankscommunity">This application was made possible by the work of many talented translators, testers, and programmers. Thank you.\nView the Minecraft Forums thread for a list of contributors.</string>
-    <string name="about_go_to_forums">Open Minecraft Forums thread for BlockLauncher</string>
-    <string name="no_minecraft_installed">BlockLauncher cannot find a copy of Minecraft PE on your device. This app is designed to patch the full version of Minecraft Pocket Edition by Mojang.</string>
-    <string name="firstlaunch_title">Welcome to BlockLauncher!</string>
-    <string name="firstlaunch_generic_intro">Thank you for trying BlockLauncher. BlockLauncher starts your copy of Minecraft Pocket Edition and adds additional features to it through patches, addons, skins, and textures.</string>
-    <string name="firstlaunch_jelly_bean">Your device runs Android Jelly Bean or newer, so BlockLauncher cannot access the default textures. The demo texture pack has been enabled so you can test the launcher.</string>
-    <string name="firstlaunch_see_options">To get started with BlockLauncher, tap the wrench icon at the top of the screen. For more help, visit the Minecraft Forum thread.</string>
+    <string name="about_go_to_forums">Open Minecraft Forums thread for Nexus</string>
+    <string name="no_minecraft_installed">Nexus cannot find a copy of Minecraft PE on your device. This app is designed to patch the full version of Minecraft Pocket Edition by Mojang.</string>
+    <string name="firstlaunch_title">Welcome to Nexus!</string>
+    <string name="firstlaunch_generic_intro">Thank you for trying Nexus. Nexus starts your copy of Minecraft Pocket Edition and adds additional features to it through patches, addons, skins, and textures.</string>
+    <string name="firstlaunch_jelly_bean">Your device runs Android Jelly Bean or newer, so Nexus cannot access the default textures. The demo texture pack has been enabled so you can test the launcher.</string>
+    <string name="firstlaunch_see_options">To get started with Nexus, tap the wrench icon at the top of the screen. For more help, visit the Minecraft Forum thread.</string>
     <string name="firstlaunch_help">Help</string>
-    <string name="version_mismatch_message">This version of Minecraft PE is not supported by BlockLauncher. BlockLauncher will run in safe mode temporarily. Please check for updates to BlockLauncher as support may be added in a newer version.</string>
-    <string name="feature_not_supported">This feature is not supported in BlockLauncher yet.</string>
+    <string name="version_mismatch_message">This version of Minecraft PE is not supported by Nexus. Nexus will run in safe mode temporarily. Please check for updates to Nexus as support may be added in a newer version.</string>
+    <string name="feature_not_supported">This feature is not supported in Nexus yet.</string>
     <string name="hovercar_title">In-game patch manager</string>
     <string name="hovercar_live_patch">Patch mods in-game</string>
     <string name="hovercar_options">Launcher options (restart required)</string>
@@ -124,27 +124,27 @@ For full licensing information, check the Minecraft Forums thread.\n</string>
     <string name="script_import_from">Import script from</string>
     <string name="script_import_from_local">Local storage</string>
     <string name="script_import_from_cfgy">Treebl\'s official repo</string>
-    <string name="script_import_from_bl_repo">BlockLauncher testing repo</string>
+    <string name="script_import_from_bl_repo">Nexus testing repo</string>
     <string name="script_import_from_url">Web address</string>
     <string name="script_import_from_clipboard">Clipboard</string>
     <string name="script_import_from_clipboard_name">Enter name for script</string>
     <string name="script_import_from_clipboard_code">Code to import</string>
     <string name="script_import_from_cfgy_id">Enter the ID of the script to import</string>
     <string name="script_import_from_url_enter">Enter the address of the script to import</string>
-    <string name="script_import_too_many">Upgrade to BlockLauncher Pro to patch more than one script at a time</string>
+    <string name="script_import_too_many">Upgrade to Nexus to patch more than one script at a time</string>
     <string name="script_execution_error">An error occurred in a ModPE Script</string>
     <string name="script_disabled_in_multiplayer">Your ModPE Scripts have been disabled in multiplayer. They will be re-enabled when you disconnect from the server.</string>
     <string name="script_minecraft_version_incompatible">ModPE scripts are not supported on your version of Minecraft PE. Some methods in scripts may not function, or may crash the launcher. Use at your own risk.</string>
-    <string name="script_import_from_intent_warning">Do you want to import this script? It will get access to the same resources as your BlockLauncher instance, including potentially your passwords and other sensitive information.</string>
+    <string name="script_import_from_intent_warning">Do you want to import this script? It will get access to the same resources as your Nexus instance, including potentially your passwords and other sensitive information.</string>
     <string name="script_view_source">View source</string>
     <string name="script_too_many_errors">has been disabled because it encountered too many errors. Sorry!</string>
     <string name="take_screenshot">Take screenshot</string>
     <string name="take_screenshot_requires_modpe_script">ModPE Script support is required to take screenshots. \nYou can enable ModPE Script support in the Launcher Options page.</string>
     <string name="screenshot_saved_as">Saved screenshot as</string>
-    <string name="selinux_broke_everything">Unfortunately, BlockLauncher cannot run on your device as security software on your phone, such as Samsung Knox or SELinux, is preventing live patching. \n\n
-We are working on a fix for this, but in the meantime, BlockLauncher functions are limited to patching .mods and loading texture packs. \n\nModPE scripts cannot be loaded, and all .mod patches require a restart.</string>
-    <string name="permlab_mcpelauncher_addon">BlockLauncher Addon</string>
-    <string name="permdesc_mcpelauncher_addon">Allows the application to be loaded as an addon into BlockLauncher. This means that this app can access network, storage, and do anything Minecraft PE has the permission to do.</string>
+    <string name="selinux_broke_everything">Unfortunately, Nexus cannot run on your device as security software on your phone, such as Samsung Knox or SELinux, is preventing live patching. \n\n
+We are working on a fix for this, but in the meantime, Nexus functions are limited to patching .mods and loading texture packs. \n\nModPE scripts cannot be loaded, and all .mod patches require a restart.</string>
+    <string name="permlab_mcpelauncher_addon">Nexus Addon</string>
+    <string name="permdesc_mcpelauncher_addon">Allows the application to be loaded as an addon into Nexus. This means that this app can access network, storage, and do anything Minecraft PE has the permission to do.</string>
     <string name="hovercar_insert_text_backspace">Insert backspace</string>
     <string name="hovercar_start_recording">Start recording</string>
     <string name="hovercar_stop_recording">Stop recording</string>
@@ -163,8 +163,8 @@ We are working on a fix for this, but in the meantime, BlockLauncher functions a
     <string name="nerdy_stuff_set_skin">Set skin to /sdcard/skin.png</string>
     <string name="nerdy_stuff_secret">Authorized personnel only</string>
     <string name="pref_other_title">Other</string>
-    <string name="pref_zz_legacy_live_patch">Use old live patching code from BlockLauncher 1.6.8</string>
-    <string name="pref_zz_legacy_live_patch_summary">Turn this on if BlockLauncher stopped working after the 1.6.9 update.</string>
+    <string name="pref_zz_legacy_live_patch">Use old live patching code from Nexus 1.6.8</string>
+    <string name="pref_zz_legacy_live_patch_summary">Turn this on if Nexus stopped working after the 1.6.9 update.</string>
     <string name="previous_command">Prev</string>
     <string name="next_command">Next</string>
     <string name="pref_zz_command_history">Enable command history on chat screen</string>
@@ -179,7 +179,7 @@ We are working on a fix for this, but in the meantime, BlockLauncher functions a
     <string name="about_kamcord_credits">Certain video and audio capture functionality is Powered by Kamcord™ (kamcord.com), and your use of such functionality is subject to the Kamcord Terms of Use (kamcord.com/tos) and Privacy Policy (kamcord.com/privacy)</string>
     <string name="about_fmod_credits">Audio engine : FMOD Studio by Firelight Technologies</string>
 
-    <string name="get_substrate_explanation">You need to install the Substrate app to use BlockLauncher. (You do not have to set it up, and you do not need root access: you only need to install it.)</string>
+    <string name="get_substrate_explanation">You need to install the Substrate app to use Nexus. (You do not have to set it up, and you do not need root access: you only need to install it.)</string>
     <string name="get_substrate_button">Get Substrate</string>
 
     <string name="texture_entry_up">Up</string>
@@ -188,21 +188,21 @@ We are working on a fix for this, but in the meantime, BlockLauncher functions a
 
     <string name="about_oss_license_info">View library licenses</string>
     <string name="pref_zz_signal_handler">Write crash logs to shared storage</string>
-    <string name="minecraft_version_not_supported">This version of Minecraft PE is not supported by this version of BlockLauncher.\nYou have Minecraft PE MINECRAFT_VERSION, but BlockLauncher only supports Minecraft PE SUPPORTED_VERSION. Please update your copy of Minecraft PE.</string>
+    <string name="minecraft_version_not_supported">This version of Minecraft PE is not supported by this version of Nexus.\nYou have Minecraft PE MINECRAFT_VERSION, but Nexus only supports Minecraft PE SUPPORTED_VERSION. Please update your copy of Minecraft PE.</string>
     <string name="pref_zz_use_controller">Use controller</string>
-    <string name="purchase_extras_package">You need to purchase the BlockLauncher Extras package to use this feature.</string>
-    <string name="minecraft_wrong_arch">Unfortunately the version of Minecraft PE on this device is not compatibile with BlockLauncher. Please install Minecraft PE for ARCH processors.\n(You probably didn\'t purchase Minecraft: if that is the case, buy a legitimate version of Minecraft, which will be compatible with ARCH processors)</string>
+    <string name="purchase_extras_package">You need to purchase the Nexus Extras package to use this feature.</string>
+    <string name="minecraft_wrong_arch">Unfortunately the version of Minecraft PE on this device is not compatibile with Nexus. Please install Minecraft PE for ARCH processors.\n(You probably didn\'t purchase Minecraft: if that is the case, buy a legitimate version of Minecraft, which will be compatible with ARCH processors)</string>
     <string name="addons_wrong_arch">The addons ADDONS cannot be loaded as they do not support ARCH processors.</string>
     <string name="pref_zz_theme_dark">Use dark theme</string>
     <string name="pref_zz_reimport_scripts">Reimport modified scripts at startup</string>
     <string name="manage_scripts_reimported_toast">Reimported</string>
-    <string name="manage_scripts_reimport_enable_dialog">For this feature to work, you need to re-import each of your scripts manually once so that BlockLauncher can remember their original locations.\nRe-importing scripts automatically may pose a security risk. Disable this feature if you do not need it.</string>
+    <string name="manage_scripts_reimport_enable_dialog">For this feature to work, you need to re-import each of your scripts manually once so that Nexus can remember their original locations.\nRe-importing scripts automatically may pose a security risk. Disable this feature if you do not need it.</string>
     <string name="textures_clear_script_texture_overrides_success">Cleared script texture overrides</string>
     <string name="no_minecraft_learn_more">Learn more</string>
     <string name="pref_zz_desktop_gui">Use Desktop GUI</string>
     <string name="pref_zz_desktop_gui_summary">Change inventory and crafting windows to Desktop mode</string>
     <string name="store_not_supported_title">Store not supported</string>
-    <string name="store_not_supported_message">Unfortunately, the Store functionality is not supported in BlockLauncher.</string>
+    <string name="store_not_supported_message">Unfortunately, the Store functionality is not supported in Nexus.</string>
 
     <string name="report_error_title">Oh nose everything broke</string>
 </resources>

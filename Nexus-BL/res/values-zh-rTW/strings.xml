@@ -71,7 +71,7 @@
     <string name="manage_patches_import_error">導入模組失敗</string>
     <string name="manage_patches_too_many">升級至付費版以啟用三個以上的模組</string>
     <string name="manage_patches_delete">刪除</string>
-    <string name="manage_patches_crash_safe_mode">BlockLauncher 偵測到程式出現錯誤，已啟動安全模式，來防止更多錯誤。在安全模式中，所有模組將被停用。
+    <string name="manage_patches_crash_safe_mode">Nexus 偵測到程式出現錯誤，已啟動安全模式，來防止更多錯誤。在安全模式中，所有模組將被停用。
 請問您要繼續在安全模式下(沒有模組)還是回到正常模式？</string>
     <string name="manage_patches_import_confirm">您想導入這個模組嗎？</string>
     <string name="manage_patches_import_done">導入模組(.mod)</string>
@@ -91,7 +91,7 @@
     <string name="script_imported">插件(.js)設定成功</string>
     <string name="manage_addons">管理插件</string>
     <string name="get_pro">升級到完整版</string>
-    <string name="about_about">關於 BlockLauncher</string>
+    <string name="about_about">關於 Nexus</string>
     <string name="about_copyright">版權所有© 2013-2014 Zhuowei Zhang</string>
     <string name="about_copyright_pro">版權所有© 2013-2014 Zhuowei Zhang 未經允許請勿轉發</string>
     <string name="about_librarycredits">本程式使用由 Paul Burke 設計的 aFileChooser. \n
@@ -105,16 +105,16 @@
 ヾ夜の曲_繁化組 edwinyoo44 翻譯 \n </string>
     <string name="about_pro_library_credits"></string>
     <string name="about_thankscommunity"> 本程式由很多有才華的翻譯員、測試員及程式設計員協助完成。謝謝。\n按下面的按鈕查看為本程式作出貢獻的人員列表。 </string>
-    <string name="about_go_to_forums">打開在 Minecraft 論壇上的 BlockLauncher 頁面</string>
-    <string name="no_minecraft_installed">BlockLauncher 未能在你的裝置上找到 Minecraft PE (完整版)
+    <string name="about_go_to_forums">打開在 Minecraft 論壇上的 Nexus 頁面</string>
+    <string name="no_minecraft_installed">Nexus 未能在你的裝置上找到 Minecraft PE (完整版)
 本程式必須使用 Mojang 開發的 Minecraft PE (完整版) </string>
-    <string name="firstlaunch_title">歡迎使用 BlockLauncher！</string>
-    <string name="firstlaunch_generic_intro">感謝使用 BlockLauncher，BlockLauncher 執行你裝置上的 Minecraft PE ，並透過模組、插件、材質包與皮膚加入了額外的功能。</string>
-    <string name="firstlaunch_jelly_bean">你的手機在 Android 4.1 (含)以上執行。 BlockLauncher 有可能因為系統權限導致無法取得預設材質。模擬材質包將被啟用，以供試驗。</string>
-    <string name="firstlaunch_see_options">按螢幕上方的板手圖案開啟設定頁。開啟在 Minecraft 論壇上的 BlockLauncher 頁面獲得更多幫助</string>
+    <string name="firstlaunch_title">歡迎使用 Nexus！</string>
+    <string name="firstlaunch_generic_intro">感謝使用 Nexus，Nexus 執行你裝置上的 Minecraft PE ，並透過模組、插件、材質包與皮膚加入了額外的功能。</string>
+    <string name="firstlaunch_jelly_bean">你的手機在 Android 4.1 (含)以上執行。 Nexus 有可能因為系統權限導致無法取得預設材質。模擬材質包將被啟用，以供試驗。</string>
+    <string name="firstlaunch_see_options">按螢幕上方的板手圖案開啟設定頁。開啟在 Minecraft 論壇上的 Nexus 頁面獲得更多幫助</string>
     <string name="firstlaunch_help">幫助</string>
-    <string name="version_mismatch_message">BlockLauncher 不支援此版本的Minecraft PE，BlockLauncher 將暫時於安全模式執行，BlockLauncher 有可能在將來加入此版本。</string>
-    <string name="feature_not_supported">BlockLauncher 尚未支援此功能</string>
+    <string name="version_mismatch_message">Nexus 不支援此版本的Minecraft PE，Nexus 將暫時於安全模式執行，Nexus 有可能在將來加入此版本。</string>
+    <string name="feature_not_supported">Nexus 尚未支援此功能</string>
     <string name="hovercar_title">遊戲中模組管理器</string>
     <string name="hovercar_live_patch">遊戲中管理模組(.mod)</string>
     <string name="hovercar_options">設定(需重啟程式)</string>
@@ -124,7 +124,7 @@
     <string name="script_import_from">從這裡導入模組</string>
     <string name="script_import_from_local">手機儲存空間</string>
     <string name="script_import_from_cfgy">Treebl 官方儲存空間\n(如果你得到的是編號，按這裡)</string>
-    <string name="script_import_from_bl_repo">BlockLauncher 試驗儲存空間</string>
+    <string name="script_import_from_bl_repo">Nexus 試驗儲存空間</string>
     <string name="script_import_from_url">網址</string>
     <string name="script_import_from_clipboard">剪貼簿</string>
     <string name="script_import_from_clipboard_name">輸入模組名稱(自訂)</string>
@@ -143,8 +143,8 @@
     <string name="screenshot_saved_as">螢幕截圖儲存於</string>
     <string name="selinux_broke_everything"> 不幸地，你的手機安裝了Samsung Knox或SELinux之類的安全軟體，使本程式無法於你的手機上進行遊戲內安裝模組(.mod)及使用插件(.js)。\n\n
 我們正在尋求解決方法，但在此之前，本程式之功能限於安裝材質包及模組(.mod)，(需重新啟動)而不包括插件(.js)。</string>
-    <string name="permlab_mcpelauncher_addon">BlockLauncher 插件</string>
-    <string name="permdesc_mcpelauncher_addon">允許程式以插件身分載入至 BlockLauncher 。這意味着這件程式能取得網絡、SD Card及其他 Minecraft PE 獲得權限去做的事。</string>
+    <string name="permlab_mcpelauncher_addon">Nexus 插件</string>
+    <string name="permdesc_mcpelauncher_addon">允許程式以插件身分載入至 Nexus 。這意味着這件程式能取得網絡、SD Card及其他 Minecraft PE 獲得權限去做的事。</string>
     <string name="hovercar_insert_text_backspace">插入 Backspace</string>
     
     <string name="textures_select">選擇</string>
@@ -161,7 +161,7 @@
     <string name="nerdy_stuff_set_skin">Set skin to /sdcard/skin.png</string>
     <string name="nerdy_stuff_secret">Authorized personnel only</string>
     <string name="pref_other_title">Other</string>
-    <string name="pref_zz_legacy_live_patch">Use old live patching code from BlockLauncher 1.6.8</string>
-    <string name="pref_zz_legacy_live_patch_summary">Turn this on if BlockLauncher stopped working after the 1.6.9 update.</string>-->
+    <string name="pref_zz_legacy_live_patch">Use old live patching code from Nexus 1.6.8</string>
+    <string name="pref_zz_legacy_live_patch_summary">Turn this on if Nexus stopped working after the 1.6.9 update.</string>-->
 
 </resources>

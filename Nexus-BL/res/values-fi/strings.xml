@@ -64,15 +64,15 @@
     <string name="copy_world_title">Tallenna maailma</string>
     <string name="manage_patches_import">Tuo</string>
     <string name="manage_patches_import_error">Patchin luominen epäonnistui</string>
-    <string name="manage_patches_too_many">Päivitä BlockLauncher Pro-versioon tuodaksesi enemmän kuin 3 patchia</string>
+    <string name="manage_patches_too_many">Päivitä Nexus-versioon tuodaksesi enemmän kuin 3 patchia</string>
     <string name="manage_patches_delete">Poista</string>
-    <string name="manage_patches_crash_safe_mode">BlockLauncher havaitsi kaatumisen. Turvallinen Tila on aktivoitu estämään tulevia kaatumisia. Tässä tilassa, kaikki patchit on poistettu käytöstä. Haluatko jatkaa Turvallisessa Tilassa ilman patcheja vai palata normaaliin patchitilaan?</string>
+    <string name="manage_patches_crash_safe_mode">Nexus havaitsi kaatumisen. Turvallinen Tila on aktivoitu estämään tulevia kaatumisia. Tässä tilassa, kaikki patchit on poistettu käytöstä. Haluatko jatkaa Turvallisessa Tilassa ilman patcheja vai palata normaaliin patchitilaan?</string>
     <string name="manage_patches_import_confirm">Haluatko tuoda tämän patchin?</string>
     <string name="manage_patches_import_done">Patchi luotu</string>
     <string name="manage_patches_enable">Salli</string>
     <string name="manage_patches_disable">Kytke pois päältä</string>
     <string name="manage_patches_disabled">(Kytketty pois päältä)</string>
-    <string name="manage_patches_invalid_patches">Näitä patcheja ei voi liittää, koska ne eivät ole formaatissa, jonka BlockLauncher tunnistaa:</string>
+    <string name="manage_patches_invalid_patches">Näitä patcheja ei voi liittää, koska ne eivät ole formaatissa, jonka Nexus tunnistaa:</string>
     <string name="manage_patches_info">Informaatio</string>
     <string name="manage_patches_metadata">Luoja</string>
     <string name="manage_patches_no_metadata">Ei luojaa saatavilla</string>
@@ -80,7 +80,7 @@
     <string name="skin_imported">Skin vaihdettu</string>
     <string name="manage_addons">Hallitse lisäosia</string>
     <string name="get_pro">Päivitä Pro-versioon</string>
-    <string name="about_about">Tietoja BlockLauncherista</string>
+    <string name="about_about">Tietoja Nexusista</string>
     <string name="about_copyright">Tekijänoikeus &#169; 2013&#8211;2014 Zhuowei Zhang</string>
     <string name="about_copyright_pro">Tekijänoikeus &#169; 2013&#8211;2014 Zhuowei Zhang. Älä jaa ilman lupaa.</string>
     <string name="about_librarycredits">Tämä ohjelma käyttää Paul Burken aFileChooseria. \n
@@ -95,16 +95,16 @@ Täydellisen lisenssi-informaation löydät Minecraft Forums- viestiketjusta.\n
     </string>
     <string name="about_pro_library_credits"></string>
     <string name="about_thankscommunity">Tämä applikaatio on tehty mahdolliseksi monen lahjakkaan kääntäjän, testaajan ja ohjelmoijan toimesta. Kiitos. \n Osallistujien listan löydät Minecraft Forums -viestiketjusta.</string>
-    <string name="about_go_to_forums">BlockLauncherin löydät Minecraft Forums -viestiketjusta.</string>
-    <string name="no_minecraft_installed">BlockLauncher ei löydä Minecraft PE-kopiota laitteeltasi.Tämä applikaatio on suunniteltu kokonaiseen Mojangin Minecraft Pocket Editioniin sopivaksi.</string>
-    <string name="firstlaunch_title">Tervetuloa BlockLauncheriin!</string>
-    <string name="firstlaunch_generic_intro">Kiitos BlockLauncherin kokeilemisesta. BlockLauncher avaa kopiosi Minecraft Pocket Editionista ja lisää lisäominaisuuksia siihen patcheilla, lisäosilla, skineillä ja tekstuureilla.</string>
-    <string name="firstlaunch_jelly_bean">Sinun laitteesi käyttää Android Jelly Beania tai uudempaa, joten BlockLauncher ei pääse käsiksi normaalitekstuureihin. Demotekstuuripaketti on käytössä, jotta voit kokeilla launcheria.</string>
-    <string name="firstlaunch_see_options">Aloittaaksesi BlockLauncherin käytön, paina kiintoavaimen kuvaa ylhäällä ruudussa. Jos tarvit lisää apua, käy Minecraft Forums -viestiketjussa.</string>
+    <string name="about_go_to_forums">Nexusin löydät Minecraft Forums -viestiketjusta.</string>
+    <string name="no_minecraft_installed">Nexus ei löydä Minecraft PE-kopiota laitteeltasi.Tämä applikaatio on suunniteltu kokonaiseen Mojangin Minecraft Pocket Editioniin sopivaksi.</string>
+    <string name="firstlaunch_title">Tervetuloa Nexusiin!</string>
+    <string name="firstlaunch_generic_intro">Kiitos Nexusin kokeilemisesta. Nexus avaa kopiosi Minecraft Pocket Editionista ja lisää lisäominaisuuksia siihen patcheilla, lisäosilla, skineillä ja tekstuureilla.</string>
+    <string name="firstlaunch_jelly_bean">Sinun laitteesi käyttää Android Jelly Beania tai uudempaa, joten Nexus ei pääse käsiksi normaalitekstuureihin. Demotekstuuripaketti on käytössä, jotta voit kokeilla launcheria.</string>
+    <string name="firstlaunch_see_options">Aloittaaksesi Nexusin käytön, paina kiintoavaimen kuvaa ylhäällä ruudussa. Jos tarvit lisää apua, käy Minecraft Forums -viestiketjussa.</string>
     <string name="firstlaunch_help">Apua</string>
 
-    <string name="version_mismatch_message">Tätä versiota Minecraft PE:sta ei tueta BlockLauncherissa. BlockLauncher on väliaikaisesti Turvallisessa Tilassa. Katso päivitystä BlockLauncheriin, koska tuki saatetaan lisätä uudessa versiossa.</string>
-    <string name="feature_not_supported">Tätä ominaisuutta ei vielä tueta BlockLauncherissa..</string>
+    <string name="version_mismatch_message">Tätä versiota Minecraft PE:sta ei tueta Nexusissa. Nexus on väliaikaisesti Turvallisessa Tilassa. Katso päivitystä Nexusiin, koska tuki saatetaan lisätä uudessa versiossa.</string>
+    <string name="feature_not_supported">Tätä ominaisuutta ei vielä tueta Nexusissa..</string>
     <string name="hovercar_title">Pelinsisäinen patchinhallinta</string>
     <string name="hovercar_live_patch">Muokkaa patcheja pelissä</string>
     <string name="hovercar_options">Launcherin asetukset (uudelleenkäynnistys vaaditaan)</string>
@@ -118,29 +118,29 @@ Täydellisen lisenssi-informaation löydät Minecraft Forums- viestiketjusta.\n
     <string name="script_import_from">Tuo scripti</string>
     <string name="script_import_from_local">Paikallinen muisti</string>
     <string name="script_import_from_cfgy">Treebl\'n kansainvälinen repo</string>
-    <string name="script_import_from_bl_repo">BlockLauncherin testaus-repo</string>
+    <string name="script_import_from_bl_repo">Nexusin testaus-repo</string>
     <string name="script_import_from_url">Nettiosoite</string>
     <string name="script_import_from_clipboard">Leikepöytä</string>
     <string name="script_import_from_clipboard_name">Kirjoita scriptin nimi</string>
     <string name="script_import_from_clipboard_code">Tuotava koodi</string>
     <string name="script_import_from_cfgy_id">Kirjoita tuotavan scriptin ID</string>
     <string name="script_import_from_url_enter">Kirjoita tuotavan scriptin osoite</string>
-    <string name="script_import_too_many">Päivitä BlockLauncher Pro -versioon luodaksesi enemmän kuin yhden scriptin yhtä aikaa</string>
+    <string name="script_import_too_many">Päivitä Nexus -versioon luodaksesi enemmän kuin yhden scriptin yhtä aikaa</string>
     <string name="script_execution_error">Virhe tapahtui ModPE Scriptissä</string>
     <string name="script_disabled_in_multiplayer">Sinun ModPE Scriptisi on poistettu käytöstä moninpelissä, koska ne voivat aiheuttaa kaatumisia. Ne otetaan käyttöön uudestaan poistuessasi palvelimesta.</string>
     <string name="script_minecraft_version_incompatible">ModPE scriptejä ei tueta sinun Minecraft PE -versiollasi. Jotkin menetelmät eivät välttämättä toimi, tai ne saattavat kaataa launcherin. Käytä omalla riskillä.</string>
-    <string name="script_import_from_intent_warning">Haluatko tuoda tämän scriptin? Se pääsee käsiksi samoihin resursseihin kuin BlockLauncher, mahdollisesti mukaan lukien sinun salasanoihisi ja muihin yksityiskohtaisiin tietoihin.</string>
+    <string name="script_import_from_intent_warning">Haluatko tuoda tämän scriptin? Se pääsee käsiksi samoihin resursseihin kuin Nexus, mahdollisesti mukaan lukien sinun salasanoihisi ja muihin yksityiskohtaisiin tietoihin.</string>
     <string name="script_view_source">Näytä lähde</string>
     <string name="script_too_many_errors">on poistettu käytöstä, koska se kohtasi liikaa ongelmia. Anteeksi!</string>
     <string name="take_screenshot">Ota screenshot</string>
     <string name="take_screenshot_requires_modpe_script">ModPE Script -tuki tarvitaan screenshottien ottamiseen.  \nVoit aktivoida ModPE Script -tuen Launcherin Asetukset -sivulta.</string>
     <string name="screenshot_saved_as">Tallenna screenshot</string>
 
-    <string name="selinux_broke_everything">Valitettavasti BlockLauncher ei toimi laitteellasi, koska turvallisuusohjelma puhelimellasi, kuten Samsung Knox tai SELinux estää livemuokkauksen.
+    <string name="selinux_broke_everything">Valitettavasti Nexus ei toimi laitteellasi, koska turvallisuusohjelma puhelimellasi, kuten Samsung Knox tai SELinux estää livemuokkauksen.
  \n\n
-Me etsimme korjauskeinoa tähän, mutta sillä aikaa, BlockLauncherin toiminnot ovat rajoitettuja .mod-tiedostojen muokkaamiseen ja tekstuuripakettien lataamiseen. \n\nModPE scriptejä ei voi ladata, ja kaikki .mod-patchit tarvivat uudelleenkäynnistyksen.</string>
+Me etsimme korjauskeinoa tähän, mutta sillä aikaa, Nexusin toiminnot ovat rajoitettuja .mod-tiedostojen muokkaamiseen ja tekstuuripakettien lataamiseen. \n\nModPE scriptejä ei voi ladata, ja kaikki .mod-patchit tarvivat uudelleenkäynnistyksen.</string>
 
-    <string name="permlab_mcpelauncher_addon">BlockLauncherin Lisäosa</string>
-    <string name="permdesc_mcpelauncher_addon">Antaa ladata applikaation lisäosana BlockLauncheriin. Se tarkoittaa, että tämä applikaatio voi päästä käsiksi verkkoon, muistiin ja tehdä mitä tahansa mihin Minecraft PE:lla on lupa.</string>
+    <string name="permlab_mcpelauncher_addon">Nexusin Lisäosa</string>
+    <string name="permdesc_mcpelauncher_addon">Antaa ladata applikaation lisäosana Nexusiin. Se tarkoittaa, että tämä applikaatio voi päästä käsiksi verkkoon, muistiin ja tehdä mitä tahansa mihin Minecraft PE:lla on lupa.</string>
 
 </resources>

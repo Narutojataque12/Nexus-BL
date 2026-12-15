@@ -153,6 +153,7 @@ public final class ErrorReporter {
 	}
 
 	private static void show(Context context, String report) {
+        com.nexus.ui.Reports.save(context,report);
 		if (report.length() > MAX_CHARS) report = report.substring(0, MAX_CHARS) + "\n(recortado)";
 		Intent intent = new Intent(context, ErrorActivity.class);
 		intent.putExtra(ErrorActivity.EXTRA_REPORT, report);

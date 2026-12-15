@@ -67,16 +67,16 @@
     <string name="copy_world_title">Save world</string>
     <string name="manage_patches_import">Impor</string>
     <string name="manage_patches_import_error">Gagal mengimpor patch</string>
-    <string name="manage_patches_too_many">Upgrade ke BlockLauncher Pro untuk menambah lebih dari 3 patch</string>
+    <string name="manage_patches_too_many">Upgrade ke Nexus untuk menambah lebih dari 3 patch</string>
     <string name="manage_patches_delete">Hapus</string>
-    <string name="manage_patches_crash_safe_mode">BlockLauncher telah mendeteksi crash. Safe Mode telah di aktifkan untuk mencegah crash kembali oleh patch yang mengalami gangguan. Di mode ini, semua patch di nonaktifkan.
+    <string name="manage_patches_crash_safe_mode">Nexus telah mendeteksi crash. Safe Mode telah di aktifkan untuk mencegah crash kembali oleh patch yang mengalami gangguan. Di mode ini, semua patch di nonaktifkan.
 Apakah kamu mau melanjutkan di Safe Mode tanpa patch atau kembali ke mode normal patching?</string>
     <string name="manage_patches_import_confirm">Apakah kamu mau untuk mengimpor patch ini?</string>
     <string name="manage_patches_import_done">Patch terimpor</string>
     <string name="manage_patches_enable">Aktifkan</string>
     <string name="manage_patches_disable">Nonaktifkan</string>
     <string name="manage_patches_disabled">(nonaktif)</string>
-    <string name="manage_patches_invalid_patches">Patch ini tidak bisa ditambah karena mereka tidak dalam format yang BlockLauncher kenali:</string>
+    <string name="manage_patches_invalid_patches">Patch ini tidak bisa ditambah karena mereka tidak dalam format yang Nexus kenali:</string>
     <string name="manage_patches_info">Informasi</string>
     <string name="manage_patches_metadata">Pembuat</string>
     <string name="manage_patches_no_metadata">Tidak ada informasi pembuat</string>
@@ -89,7 +89,7 @@ Apakah kamu mau melanjutkan di Safe Mode tanpa patch atau kembali ke mode normal
     <string name="script_imported">ModPE Script terimpor</string>
     <string name="manage_addons">Kelola addons</string>
     <string name="get_pro">Upgrade ke Pro</string>
-    <string name="about_about">Tentang BlockLauncher</string>
+    <string name="about_about">Tentang Nexus</string>
     <string name="about_copyright">Copyright &#169; 2013&#8211;2014 Zhuowei Zhang</string>
     <string name="about_copyright_pro">Copyright &#169; 2013&#8211;2014 Zhuowei Zhang. Jangan mendistribusikan tanpa izin.</string>
     <string name="about_librarycredits">Program ini menggunakan library aFileChooser oleh Paul Burke. \n
@@ -103,18 +103,18 @@ Untuk informasi lisensi lengkap, cek di Minecraft Forum thread.\n
     </string>
     <string name="about_pro_library_credits"></string>
     <string name="about_thankscommunity">Aplikasi ini berhasil dibuat oleh pekerjaan para penerjemah berbakat, penguji, dan programmer. Terima kasih.\nLihat Minecraft Forum thread untuk daftar kontributor.</string>
-    <string name="about_go_to_forums">Buka Minecraft Forum thread untuk BlockLauncher</string>
-    <string name="no_minecraft_installed">BlockLauncher tidak dapat menemukan salinan Minecraft PE pada perangkat Anda. Aplikasi ini dirancang untuk mempatch Minecraft Pocket Edition full version oleh Mojang.</string>
+    <string name="about_go_to_forums">Buka Minecraft Forum thread untuk Nexus</string>
+    <string name="no_minecraft_installed">Nexus tidak dapat menemukan salinan Minecraft PE pada perangkat Anda. Aplikasi ini dirancang untuk mempatch Minecraft Pocket Edition full version oleh Mojang.</string>
 
-    <string name="firstlaunch_title">Selamat datang ke BlockLauncher!</string>
-    <string name="firstlaunch_generic_intro">Terima kasih telah mencoba BlockLauncher. BlockLauncher mulai salinan Minecraft Pocket Edition dan menambahkan fitur tambahan itu melalui patch, addons, skin, dan tekstur.</string>
-    <string name="firstlaunch_jelly_bean">Perangkat Anda menjalankan Android Jelly Bean atau yang lebih baru, sehingga BlockLauncher tidak dapat mengakses tekstur default. Tekstur pack demo telah diaktifkan sehingga Anda dapat menguji launcher.</string>
-    <string name="firstlaunch_see_options">Untuk memulai dengan BlockLauncher, sentuh ikon kunci di bagian atas layar. Untuk bantuan lebih lanjut, kunjungi thread Minecraft Forum.</string>
+    <string name="firstlaunch_title">Selamat datang ke Nexus!</string>
+    <string name="firstlaunch_generic_intro">Terima kasih telah mencoba Nexus. Nexus mulai salinan Minecraft Pocket Edition dan menambahkan fitur tambahan itu melalui patch, addons, skin, dan tekstur.</string>
+    <string name="firstlaunch_jelly_bean">Perangkat Anda menjalankan Android Jelly Bean atau yang lebih baru, sehingga Nexus tidak dapat mengakses tekstur default. Tekstur pack demo telah diaktifkan sehingga Anda dapat menguji launcher.</string>
+    <string name="firstlaunch_see_options">Untuk memulai dengan Nexus, sentuh ikon kunci di bagian atas layar. Untuk bantuan lebih lanjut, kunjungi thread Minecraft Forum.</string>
     <string name="firstlaunch_help">Bantuan</string>
 
-    <string name="version_mismatch_message">Versi Minecraft PE tidak didukung oleh BlockLauncher. BlockLauncher akan berjalan dalam mode aman untuk sementara. Silakan periksa untuk update BlockLauncher sebagai dukungan dapat ditambahkan dalam versi terbaru.</string>
+    <string name="version_mismatch_message">Versi Minecraft PE tidak didukung oleh Nexus. Nexus akan berjalan dalam mode aman untuk sementara. Silakan periksa untuk update Nexus sebagai dukungan dapat ditambahkan dalam versi terbaru.</string>
 
-    <string name="feature_not_supported">Fitur ini belum didukung di BlockLauncher.</string>
+    <string name="feature_not_supported">Fitur ini belum didukung di Nexus.</string>
     <string name="hovercar_title">In-game patch manager</string>
     <string name="hovercar_live_patch">Patch mods in-game</string>
     <string name="hovercar_options">Opsi launcher (dibutuhkan restart)</string>
@@ -128,29 +128,29 @@ Untuk informasi lisensi lengkap, cek di Minecraft Forum thread.\n
     <string name="script_import_from">Impor script dari</string>
     <string name="script_import_from_local">Penyimpanan lokal</string>
     <string name="script_import_from_cfgy">Treebl\'s official repo</string>
-    <string name="script_import_from_bl_repo">BlockLauncher testing repo</string>
+    <string name="script_import_from_bl_repo">Nexus testing repo</string>
     <string name="script_import_from_url">Alamat web</string>
     <string name="script_import_from_clipboard">Clipboard</string>
     <string name="script_import_from_clipboard_name">Masukan nama script</string>
     <string name="script_import_from_clipboard_code">Kode untuk impor</string>
     <string name="script_import_from_cfgy_id">Masukan ID script untuk mengimpor</string>
     <string name="script_import_from_url_enter">Masukan alamat script untuk mengimpor</string>
-    <string name="script_import_too_many">Upgrade ke BlockLauncher Pro untuk patch lebih dari satu script dalam waktu yang sama</string>
+    <string name="script_import_too_many">Upgrade ke Nexus untuk patch lebih dari satu script dalam waktu yang sama</string>
     <string name="script_execution_error">Terjadi kesalahan dalam Script ModPE</string>
     <string name="script_disabled_in_multiplayer">ModPE Script Anda telah dinonaktifkan dalam multiplayer, karena dapat menyebabkan crash. Mereka akan diaktifkan kembali bila Anda memutuskan sambungan dari server.</string>
     <string name="script_minecraft_version_incompatible">Script ModPE tidak didukung pada versi Minecraft PE. Beberapa metode dalam script tidak dapat berfungsi, atau dapat mengcrashkan launcher. Gunakan dengan resiko anda sendiri.</string>
-    <string name="script_import_from_intent_warning">Anda ingin mengimpor script ini? Ini akan mendapatkan akses ke resource yang sama sebagai contoh BlockLauncher Anda, termasuk berpotensi password dan informasi sensitif lainnya.</string>
+    <string name="script_import_from_intent_warning">Anda ingin mengimpor script ini? Ini akan mendapatkan akses ke resource yang sama sebagai contoh Nexus Anda, termasuk berpotensi password dan informasi sensitif lainnya.</string>
     <string name="script_view_source">Lihat source</string>
     <string name="script_too_many_errors">telah dinonaktifkan karena mengalami terlalu banyak error. Maaf!</string>
     <string name="take_screenshot">Ambil screenshot</string>
     <string name="take_screenshot_requires_modpe_script">Dukungan ModPE Script diperlukan untuk mengambil screenshot. \nAnda dapat mengaktifkan dukungan ModPE Script di halaman Launcher Options.</string>
     <string name="screenshot_saved_as">Screenshot disimpan</string>
 
-    <string name="selinux_broke_everything">Sayangnya, BlockLauncher tidak bisa berjalan di perangkat Anda sebagai perangkat lunak keamanan pada telepon Anda, seperti Samsung Knox atau SELinux, mencegah live patching. \n\n
-Kami sedang mengerjakan untuk memperbaiki ini, tetapi sementara itu, fungsi BlockLauncher terbatas untuk patch. ,mods dan pemuatan tekstur. \n\nScript ModPE tidak dapat dimuat, dan semua Patch .mod memerlukan restart.</string>
+    <string name="selinux_broke_everything">Sayangnya, Nexus tidak bisa berjalan di perangkat Anda sebagai perangkat lunak keamanan pada telepon Anda, seperti Samsung Knox atau SELinux, mencegah live patching. \n\n
+Kami sedang mengerjakan untuk memperbaiki ini, tetapi sementara itu, fungsi Nexus terbatas untuk patch. ,mods dan pemuatan tekstur. \n\nScript ModPE tidak dapat dimuat, dan semua Patch .mod memerlukan restart.</string>
 
-    <string name="permlab_mcpelauncher_addon">BlockLauncher Addon</string>
-    <string name="permdesc_mcpelauncher_addon">Memungkinkan aplikasi yang akan dimuat sebagai addon ke BlockLauncher. Ini berarti bahwa aplikasi ini dapat mengakses jaringan, storage, dan melakukan apa pun Minecraft PE memiliki izin untuk melakukan.</string>
+    <string name="permlab_mcpelauncher_addon">Nexus Addon</string>
+    <string name="permdesc_mcpelauncher_addon">Memungkinkan aplikasi yang akan dimuat sebagai addon ke Nexus. Ini berarti bahwa aplikasi ini dapat mengakses jaringan, storage, dan melakukan apa pun Minecraft PE memiliki izin untuk melakukan.</string>
     
     <string name="hovercar_insert_text_backspace">Masukkan backspace</string>
 

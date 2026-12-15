@@ -392,6 +392,7 @@ public class MainActivity extends NativeActivity {
 				applyBuiltinPatches();
 				if (shouldLoadScripts && Utils.getPrefs(0).getBoolean("zz_script_enable", true)) {
 					ScriptManager.init(this);
+					com.nexus.ui.Engine.check(getApplicationContext(), false);
 					textureOverrides.add(ScriptManager.modPkgTexturePack);
 				}
 			}
@@ -806,32 +807,14 @@ public class MainActivity extends NativeActivity {
 	}
 
 	protected Dialog createRuntimeOptionsDialog(final boolean hasInsertText) {
-		CharSequence livePatch = getResources().getString(R.string.pref_texture_pack);
-		final CharSequence optionMenu = getResources().getString(R.string.hovercar_options);
-		final CharSequence insertText = getResources().getString(R.string.hovercar_insert_text);
-		CharSequence manageModPEScripts = getResources().getString(R.string.pref_zz_manage_scripts);
-		CharSequence takeScreenshot = getResources().getString(R.string.take_screenshot);
-		final CharSequence startRecording = getResources().getString(R.string.hovercar_start_recording);
-		final CharSequence stopRecording = getResources().getString(R.string.hovercar_stop_recording);
-		final List<CharSequence> options = new ArrayList<CharSequence>(
-			Arrays.asList(livePatch, manageModPEScripts, takeScreenshot));
-		if (hasRecorder) {
-			isRecording = isKamcordRecording();
-			options.add(isRecording? stopRecording: startRecording);
-		}
-		if (hasInsertText) {
-			options.add(insertText);
-		}
-		options.add(optionMenu);
-		AlertDialog.Builder builder =
-			new AlertDialog.Builder(this).setTitle(isSafeMode()? R.string.pref_zz_safe_mode: R.string.app_name)
-				.setItems(options.toArray(new CharSequence[0]), new DialogInterface.OnClickListener() {
+		if (hasRecorder) isRecording = isKamcordRecording();
+		final Dialog menu = com.nexus.ui.Sidebar.create(this, isSafeMode(), hasInsertText,
+				hasRecorder, isRecording, new DialogInterface.OnClickListener() {
 					public void onClick(DialogInterface dialogI, int button) {
-						CharSequence buttonText = options.get(button);
-						if (button == 0) {
+						if (button == com.nexus.ui.Sidebar.TEXTURES) {
 							Intent intent = new Intent(MainActivity.this, TexturePacksActivity.class);
 							startActivityForResult(intent, REQUEST_MANAGE_TEXTURES);
-						} else if (button == 1) {
+						} else if (button == com.nexus.ui.Sidebar.MODS) {
 							if (hasScriptSupport()) {
 								Intent intent = new Intent(MainActivity.this,
 										ManageScriptsActivity.class);
@@ -842,7 +825,7 @@ public class MainActivity extends NativeActivity {
 											+ mcPkgInfo.versionName)
 										.setPositiveButton(android.R.string.ok, null).show();
 							}
-						} else if (button == 2) {
+						} else if (button == com.nexus.ui.Sidebar.CAPTURE) {
 							boolean hasLoadedScripts = Utils.getPrefs(0).getBoolean(
 									"zz_script_enable", true)
 									&& !isSafeMode() && hasScriptSupport();
@@ -853,24 +836,24 @@ public class MainActivity extends NativeActivity {
 										.setMessage(R.string.take_screenshot_requires_modpe_script)
 										.setPositiveButton(android.R.string.ok, null).show();
 							}
-						} else if (buttonText.equals(optionMenu)) {
-							startActivity(getOptionsActivityIntent());
-						} else if (buttonText.equals(insertText)) {
+						} else if (button == com.nexus.ui.Sidebar.SETTINGS) {
+							com.nexus.ui.Controls.settings(MainActivity.this, hoverCar.mainButton, false);
+						} else if (button == com.nexus.ui.Sidebar.INSERT) {
 							showDialog(DIALOG_INSERT_TEXT);
-						} else if (buttonText.equals(startRecording) || buttonText.equals(stopRecording)) {
+						} else if (button == com.nexus.ui.Sidebar.RECORD) {
 							//toggleRecording();
 							mainHandler.sendEmptyMessageDelayed(327, 1000); // 1 second delay
 						}
 					}
 				});
-		if (Build.VERSION.SDK_INT >= 19) { // KitKat, introduction of immersive mode
-			builder.setOnDismissListener(new DialogInterface.OnDismissListener() {
+		if (Build.VERSION.SDK_INT >= 19) {
+			menu.setOnDismissListener(new DialogInterface.OnDismissListener() {
 				public void onDismiss(DialogInterface dialog) {
 					touchImmersiveMode();
 				}
 			});
 		}
-		return builder.create();
+		return menu;
 	}
 
 	protected Dialog createInvalidPatchesDialog() {
@@ -1767,7 +1750,8 @@ public class MainActivity extends NativeActivity {
 
 	protected void setupHoverCar() {
 		hoverCar = new HoverCar(this, isSafeMode());
-		hoverCar.show(getWindow().getDecorView());
+		com.nexus.ui.Sidebar.styleButton(hoverCar.mainButton, isSafeMode());
+		com.nexus.ui.Controls.move(hoverCar, getWindow().getDecorView(), hoverCar.mainButton);
 		hoverCar.setVisible(!Utils.getPrefs(0).getBoolean("zz_hovercar_hide", false));
 		hoverCar.mainButton.setOnClickListener(new View.OnClickListener() {
 			public void onClick(View v) {
@@ -1840,7 +1824,7 @@ public class MainActivity extends NativeActivity {
 			boolean enabledPatchMgr = Utils.getPrefs(1).getInt("patchManagerVersion", -1) > 0;
 			if (enabledPatchMgr)
 				return;
-			showDialog(DIALOG_FIRST_LAUNCH);
+			// Nexus opens directly into the game.
 			File patchesDir = this.getDir(PT_PATCHES_DIR, 0);
 			PatchManager.getPatchManager(this).setEnabled(patchesDir.listFiles(), true);
 			System.out.println(Utils.getPrefs(1).getString("enabledPatches", "LOL"));

@@ -93,7 +93,7 @@ public class ScreenshotHelper {
 
 		private File createOutputFile(String prefix) {
 			File allPicturesFolder = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES);
-			File picturesFolder = new File(allPicturesFolder, "BlockLauncher");
+			File picturesFolder = new File(allPicturesFolder, "Nexus");
 			picturesFolder.mkdirs();
 
 			String currentTime = new SimpleDateFormat("yyyy-MM-dd-HH-mm", Locale.US).format(new Date());

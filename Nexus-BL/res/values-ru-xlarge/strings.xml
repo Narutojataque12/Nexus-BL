@@ -74,16 +74,16 @@
     <string name="copy_world_title">Сохранить мир</string>
     <string name="manage_patches_import">Добавить</string>
     <string name="manage_patches_import_error">Не удалось добавить патч</string>
-    <string name="manage_patches_too_many">Обновите BlockLauncher до версии Pro, чтобы использовать более трех патчей</string>
+    <string name="manage_patches_too_many">Обновите Nexus до версии Pro, чтобы использовать более трех патчей</string>
     <string name="manage_patches_delete">Удалить</string>
-    <string name="manage_patches_crash_safe_mode">BlockLauncher зафиксировал вылет приложения. Был активирован Безопасный Режим для предотвращения будущих вылетов из-за некорректных патчей. В данном режиме все патчи отключаются.
+    <string name="manage_patches_crash_safe_mode">Nexus зафиксировал вылет приложения. Был активирован Безопасный Режим для предотвращения будущих вылетов из-за некорректных патчей. В данном режиме все патчи отключаются.
 Вы хотите продолжить в безопасном режиме без патчей, или хотите вернуться в обычный режим?</string>
     <string name="manage_patches_import_confirm">Вы хотите добавить этот патч?</string>
     <string name="manage_patches_import_done">Патч добавлен</string>
     <string name="manage_patches_enable">Включить</string>
     <string name="manage_patches_disable">Выключить</string>
     <string name="manage_patches_disabled">(отключен)</string>
-    <string name="manage_patches_invalid_patches">Следующие патчи не могут быть добавлены, поскольку они в формате, который BlockLauncher не поддерживает:</string>
+    <string name="manage_patches_invalid_patches">Следующие патчи не могут быть добавлены, поскольку они в формате, который Nexus не поддерживает:</string>
     <string name="manage_patches_info">Информация</string>
     <string name="manage_patches_metadata">Автор</string>
     <string name="manage_patches_no_metadata">Информация об авторе недоступна</string>
@@ -96,7 +96,7 @@
 	<string name="script_imported">Скрипт ModPE добавлен</string>
     <string name="manage_addons">Управление аддонами</string>
     <string name="get_pro">Обновить до Pro</string>
-    <string name="about_about">О BlockLauncher</string>
+    <string name="about_about">О Nexus</string>
     <string name="about_copyright">Copyright &#169; 2013&#8211;2014 Zhuowei Zhang</string>
     <string name="about_copyright_pro">Copyright &#169; 2013&#8211;2014 Zhuowei Zhang. Do not distribute without permission.</string>
     <string name="about_librarycredits">Эта программа использует библиотеку aFileChooser от Пола Берка.\n
@@ -109,17 +109,17 @@
 Для получения полной информации о лицензировании проверьте тему на Minecraft Forums.\n</string>
     <string name="about_pro_library_credits"></string>
     <string name="about_thankscommunity">Это приложение появилось благодаря работе многих талантливых переводчиков, тестеров и программистов. Благодарю Вас.\nПросмотреть тему на Minecraft Forums, чтобы увидеть список участников.</string>
-    <string name="about_go_to_forums">Открыть тему BlockLauncher\'а на Minecraft Forums</string>
-    <string name="no_minecraft_installed">BlockLauncher не обнаружил Minecraft PE на вашем устройстве. Данное приложение разработано для того, чтобы патчить полную версию Minecraft Pocket Edition от Mojang.</string>
-    <string name="firstlaunch_title">Добро пожаловать в BlockLauncher!</string>
-    <string name="firstlaunch_generic_intro">Спасибо за то, что попробовали BlockLauncher. BlockLauncher может запускать Minecraft Pocket Edition и добавлять дополнительные возможности, такие как патчи, аддоны, скины и текстуры.</string>
-    <string name="firstlaunch_jelly_bean">Ваше устройство работает на Android версии Jelly Bean или новее, так что BlockLauncher не может получить доступ к стандартным текстурам. Был установлен демонстрационный текстурпак и вы можете тестировать лончер.</string>
+    <string name="about_go_to_forums">Открыть тему Nexus\'а на Minecraft Forums</string>
+    <string name="no_minecraft_installed">Nexus не обнаружил Minecraft PE на вашем устройстве. Данное приложение разработано для того, чтобы патчить полную версию Minecraft Pocket Edition от Mojang.</string>
+    <string name="firstlaunch_title">Добро пожаловать в Nexus!</string>
+    <string name="firstlaunch_generic_intro">Спасибо за то, что попробовали Nexus. Nexus может запускать Minecraft Pocket Edition и добавлять дополнительные возможности, такие как патчи, аддоны, скины и текстуры.</string>
+    <string name="firstlaunch_jelly_bean">Ваше устройство работает на Android версии Jelly Bean или новее, так что Nexus не может получить доступ к стандартным текстурам. Был установлен демонстрационный текстурпак и вы можете тестировать лончер.</string>
     <string name="firstlaunch_see_options">Для начала нажмите на иконку гаечного ключа вверху экрана. Больше информации вы можете получить в теме на Minecraft Forums.</string>
     <string name="firstlaunch_help">Помощь</string>
 
-    <string name="version_mismatch_message">Данная версия Minecraft PE не поддерживается BlockLauncher\'ом. BlockLauncher будет временно запущен в безопасном режиме. Следите за обновлениями, так как поддержка может быть добавлена в новой версии.</string>
+    <string name="version_mismatch_message">Данная версия Minecraft PE не поддерживается Nexus\'ом. Nexus будет временно запущен в безопасном режиме. Следите за обновлениями, так как поддержка может быть добавлена в новой версии.</string>
 
-    <string name="feature_not_supported">Данная возможность пока не поддерживается BlockLauncher\'ом.</string>
+    <string name="feature_not_supported">Данная возможность пока не поддерживается Nexus\'ом.</string>
     <string name="hovercar_title">Меню BL</string>
     <string name="hovercar_live_patch">Патчи</string>
     <string name="hovercar_options">Настройки BL</string>
@@ -133,27 +133,27 @@
     <string name="script_import_from">Добавление скрипта</string>
     <string name="script_import_from_local">Память устройства</string>
     <string name="script_import_from_cfgy">Репозиторий Treebl\'а</string>
-    <string name="script_import_from_bl_repo">Репозиторий BlockLauncher\'а</string>
+    <string name="script_import_from_bl_repo">Репозиторий Nexus\'а</string>
     <string name="script_import_from_url">URL</string>
     <string name="script_import_from_clipboard">Буфер обмена</string>
     <string name="script_import_from_clipboard_name">Имя скрипта</string>
     <string name="script_import_from_clipboard_code">Код скрипта</string>
     <string name="script_import_from_cfgy_id">ID скрипта</string>
     <string name="script_import_from_url_enter">URL скрипта</string>
-    <string name="script_import_too_many">Обновите BlockLauncher до версии Pro, чтобы использовать более одного скрипта</string>
+    <string name="script_import_too_many">Обновите Nexus до версии Pro, чтобы использовать более одного скрипта</string>
     <string name="script_execution_error">В скрипте ModPE произошла ошибка</string>
     <string name="script_disabled_in_multiplayer">Ваши скрипты ModPE были отключены на время использования мультиплеера, так как они могут привести к вылетам приложения. После отключения от сервера они будут снова включены.</string>
     <string name="script_minecraft_version_incompatible">Скрипты ModPE не поддерживаются вашей версией Minecraft PE. Некоторые скрипты могут функционировать частично, или приводить к вылету приложения. Используйте на свой страх и риск.</string>
-    <string name="script_import_from_intent_warning">Вы хотите добавить этот скрипт? Он получит доступ к тем же самым ресурсам, что и BlockLauncher, включая, возможно, ваши пароли и другую личную информацию.</string>
+    <string name="script_import_from_intent_warning">Вы хотите добавить этот скрипт? Он получит доступ к тем же самым ресурсам, что и Nexus, включая, возможно, ваши пароли и другую личную информацию.</string>
     <string name="script_view_source">Исходный код</string>
     <string name="script_too_many_errors">был отключен, так как содержит слишком много ошибок. Извините!</string>
     <string name="take_screenshot">Скриншот</string>
-    <string name="take_screenshot_requires_modpe_script">Для снятия скриншотов должна быть включена поддержка скриптов ModPE. \nВы можете включить ее в настройках BlockLauncher\'a.</string>
+    <string name="take_screenshot_requires_modpe_script">Для снятия скриншотов должна быть включена поддержка скриптов ModPE. \nВы можете включить ее в настройках Nexus\'a.</string>
     <string name="screenshot_saved_as">Скриншот сохранен в</string>
-    <string name="selinux_broke_everything">К сожалению, BlockLauncher не может работать на вашем устройстве в полной мере, это связано с Samsung Knox или SELinux, которые препятствуют применению патчей \"на лету\". \n\n
-Мы работаем над исправлением этого, но, в настоящее время, функции BlockLauncher\'а ограничены до применения патчей (.mod) и загрузки текстурпаков. \n\nСкрипты ModPE не могут быть загружены, а все патчи требуют рестарта.</string>
-    <string name="permlab_mcpelauncher_addon">Аддон BlockLauncher\'а</string>
-    <string name="permdesc_mcpelauncher_addon">Приложение может быть загружено в BlockLauncher как аддон. Это означает, что данное приложение сможет получить доступ к сети, памяти и делать все, на что имеет разрешение Minecraft PE.</string>
+    <string name="selinux_broke_everything">К сожалению, Nexus не может работать на вашем устройстве в полной мере, это связано с Samsung Knox или SELinux, которые препятствуют применению патчей \"на лету\". \n\n
+Мы работаем над исправлением этого, но, в настоящее время, функции Nexus\'а ограничены до применения патчей (.mod) и загрузки текстурпаков. \n\nСкрипты ModPE не могут быть загружены, а все патчи требуют рестарта.</string>
+    <string name="permlab_mcpelauncher_addon">Аддон Nexus\'а</string>
+    <string name="permdesc_mcpelauncher_addon">Приложение может быть загружено в Nexus как аддон. Это означает, что данное приложение сможет получить доступ к сети, памяти и делать все, на что имеет разрешение Minecraft PE.</string>
 	<string name="hovercar_insert_text_backspace">Вставить backspace</string>
     
     <string name="textures_select">Выбрать</string>

@@ -45,17 +45,17 @@
     <string name="gamemode_creative">Creativa</string>
     <string name="manage_patches_import">Importa</string>
     <string name="manage_patches_import_error">Impossibile importare la patch</string>
-    <string name="manage_patches_too_many">Compra BlockLauncher Pro per utilizzare più di 3 patch!</string>
+    <string name="manage_patches_too_many">Compra Nexus per utilizzare più di 3 patch!</string>
     <string name="manage_patches_delete">Elimina</string>
-    <string name="manage_patches_crash_safe_mode">BlockLauncher ha riscontrato un recente crash. La modalità sicura è stata attivata per prevenire crash dovuti alle patches.</string>
+    <string name="manage_patches_crash_safe_mode">Nexus ha riscontrato un recente crash. La modalità sicura è stata attivata per prevenire crash dovuti alle patches.</string>
     <string name="manage_patches_import_confirm">Vuoi importare questa patch?</string>
     <string name="manage_patches_import_done">Patch importata</string>
     <string name="manage_patches_enable">Abilita</string>
     <string name="manage_patches_disable">Disabilita</string>
-    <string name="manage_patches_invalid_patches">Queste patch non possono essere attivate perchè non sono in un formato che BlockLauncher riconosce:</string>
+    <string name="manage_patches_invalid_patches">Queste patch non possono essere attivate perchè non sono in un formato che Nexus riconosce:</string>
     <string name="skin_imported">Imposta Skin</string>
     <string name="get_pro">Compra la versione Pro</string>
-    <string name="about_about">Info su BlockLauncher</string>
+    <string name="about_about">Info su Nexus</string>
     <string name="about_copyright">Copyright &#169; 2013&#8211;2014 Zhuowei Zhang</string>
     <string name="about_copyright_pro">Copyright &#169; 2013&#8211;2014 Zhuowei Zhang. Non distribuire senza permesso.</string>
     <string name="about_librarycredits">Questo programma usa la libreria aFileChooser di Paul Burke. \n
@@ -69,10 +69,10 @@ Per la licenza completa, apri il thread su Minecraft Forum.\n
     </string>
     <string name="about_pro_library_credits"></string>
     <string name="about_thankscommunity">Lo sviluppo di questa app è stata possibile grazie al lavoro di molti traduttori esperti, tester, e programmatori. Grazie.\nVisita il thread su Minecraft Forum per la lista completa dei contributori.</string>
-    <string name="about_go_to_forums">Apri il thread su Minecraft Forums di BlockLauncher</string>
-    <string name="no_minecraft_installed">BlockLauncher non ha trovato una copia di Minecraft PE sul tuo dispositivo. Questa app è stata sviluppata con il solo scopo di usare le patch su una versione completa di Minecraft Pocket Edition di MojangAB.</string>
+    <string name="about_go_to_forums">Apri il thread su Minecraft Forums di Nexus</string>
+    <string name="no_minecraft_installed">Nexus non ha trovato una copia di Minecraft PE sul tuo dispositivo. Questa app è stata sviluppata con il solo scopo di usare le patch su una versione completa di Minecraft Pocket Edition di MojangAB.</string>
 
-    <string name="permlab_mcpelauncher_addon">BlockLauncher Addon</string>
-    <string name="permdesc_mcpelauncher_addon">Permette all\'applicazione di essere caricata come add-on in BlockLauncher. Questo fa si che l\'app possa accedere alla rete, e a tutto ciò che Minecraft PE ha i permessi di fare.</string>
+    <string name="permlab_mcpelauncher_addon">Nexus Addon</string>
+    <string name="permdesc_mcpelauncher_addon">Permette all\'applicazione di essere caricata come add-on in Nexus. Questo fa si che l\'app possa accedere alla rete, e a tutto ciò che Minecraft PE ha i permessi di fare.</string>
 
 </resources>
