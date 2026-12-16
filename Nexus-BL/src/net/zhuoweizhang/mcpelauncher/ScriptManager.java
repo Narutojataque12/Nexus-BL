@@ -796,6 +796,7 @@ public class ScriptManager {
 		scriptingInitialized = false;
 		androidContext = null;
 		scripts.clear();
+		com.nexus.runtime.ManagedRuntime.reset();
 		runOnMainThreadList.clear();
 	}
 
@@ -934,6 +935,7 @@ public class ScriptManager {
 	}
 
 	protected static void loadEnabledScripts() throws IOException {
+		com.nexus.runtime.ManagedRuntime.reset();
 		com.nexus.ui.Engine.load(androidContext);
 		for (String name : enabledScripts) {
 			// load all scripts into the script interpreter

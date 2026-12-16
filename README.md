@@ -1,3 +1,13 @@
+# Nexus RC · 1.0.0-rc.1
+
+Variante de prueba con paquete `com.nexus.candidate`, firma de depuración local y actualizador desactivado. Usa el [motor de la misma rama](https://github.com/Narutojataque12/Nexus-Minecraft-PE/tree/nexus/1.0.0-rc.1). Activa ModPE y Nexus API y reinicia. [Guía de prueba](https://github.com/Narutojataque12/Nexus-Minecraft-PE/blob/nexus/1.0.0-rc.1/releases/V1.0.0-rc.1/README.md).
+
+El intérprete administrado ofrece ámbitos distintos por script, límites de ejecución y mensajes opcionales. Comparte el proceso de la aplicación. Admite hasta 32 scripts de confianza con 64 suscripciones por script. Un fallo de ejecución desactiva el script. Un tiempo de espera agotado detiene el intérprete administrado hasta reiniciar. El modo clásico mantiene sus privilegios.
+
+Para probar desde Linux, ejecuta `bash tests/check.sh /ruta/Nexus-Minecraft-PE` con JDK, Node 20 y Python 3. También puedes indicar la ruta al compilador Eclipse con ECJ. Para compilar la APK coloca las cuatro bibliotecas ARMv7 del launcher en Nexus-BL/libs/armeabi-v7a. Define rutas absolutas para BT (Android build-tools 28.0.3), API21 y API23 (cada android.jar), ECJ (compilador .jar) y ENGINE (build/Nexus.js generado). Ejecuta `bash Nexus-BL/nexus-build/candidate-linux.sh`. Verifica la firma y compara el motor empaquetado antes de entregar Nexus-BL/obj/Nexus-RC.apk. Las bibliotecas de Minecraft proceden del juego instalado.
+
+## Referencia de la versión anterior
+
 # Nexus · Android
 
 **Launcher 0.2-nexus · Motor incluido 0.3.1 experimental · 15 de diciembre de 2026**

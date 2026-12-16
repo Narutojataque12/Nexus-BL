@@ -98,9 +98,9 @@ public final class Controls {
             if(!debug){
                 row("ModPE",1,1);
                 row("Nexus API\nExperimental",2,9);
-                row("Autoactualizar",3,10);
+                if(!Engine.candidate(a))row("Autoactualizar",3,10);
                 row("Mostrar N",4,11);
-                foot.addView(action("↻  Buscar versión",0),new LinearLayout.LayoutParams(0,-1,1));
+                if(!Engine.candidate(a))foot.addView(action("↻  Buscar versión",0),new LinearLayout.LayoutParams(0,-1,1));
                 foot.addView(action("›_  Debugging   ›",1),new LinearLayout.LayoutParams(0,-1,1));
             }else{
                 row("Registro ModPE\nAnota llamadas sin el chat",5,9);
@@ -109,7 +109,7 @@ public final class Controls {
                 row("Ver informe y enviar a GitHub",10,9);
                 row("Borrar registros locales",11,7);
                 row("Restablecer posición de N",12,11);
-                foot.addView(action("Restaurar motor",2),-1,-1);
+                if(!Engine.candidate(a))foot.addView(action("Restaurar motor",2),-1,-1);
             }
             panel.addView(foot,-1,d(48));
             dialog.setContentView(panel);

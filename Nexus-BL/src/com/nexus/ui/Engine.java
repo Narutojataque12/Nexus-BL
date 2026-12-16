@@ -13,13 +13,16 @@ public final class Engine {
     static final String REPO="Narutojataque12/Nexus-Minecraft-PE";
     static volatile String state="Sin cargar";
     static SharedPreferences prefs(Context c){return c.getSharedPreferences("nexus",0);}
-    static String version(Context c){return prefs(c).getString("version",BASE);}
+    static boolean candidate(Context c){return "com.nexus.candidate".equals(c.getPackageName());}
+    static String version(Context c){
+        return candidate(c) ? "1.0.0-rc.1" : prefs(c).getString("version",BASE);
+    }
     static String name(String v){return "Nexus_V"+v+".js";}
     public static void load(Context c){
         if(!prefs(c).getBoolean("api",false))return;
         String v=version(c);
         try {
-            InputStream in=v.equals(BASE)?c.getAssets().open(name(v)):c.openFileInput(name(v));
+            InputStream in=(candidate(c)||v.equals(BASE))?c.getAssets().open(name(v)):c.openFileInput(name(v));
             try {ScriptManager.loadScript(new InputStreamReader(in,"UTF-8"),name(v));}
             finally {in.close();}
             state="Cargado "+v;
@@ -74,6 +77,7 @@ public final class Engine {
         return "Listo · "+best+" · Reinicia Nexus";
     }
     public static void check(final Context c,final boolean manual){
+        if(candidate(c))return;
         if(!manual&&(!prefs(c).getBoolean("api",false)||!prefs(c).getBoolean("auto",true)))return;
         new Thread(new Runnable(){public void run(){
             String msg;
